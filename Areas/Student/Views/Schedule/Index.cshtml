@@ -1,0 +1,147 @@
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Lịch học của tôi";
+}
+
+<div class="p-4 lg:p-6">
+    <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div class="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                    <span class="inline-flex rounded-full bg-blue-50 px-4 py-1 text-[11px] font-black uppercase tracking-[0.2em] text-blue-700">
+                        Theo dõi lịch học
+                    </span>
+                    <h1 class="mt-3 text-2xl font-black text-slate-900 sm:text-[2rem]">Lịch học tuần này</h1>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">Từ ngày 13/04/2026 đến 19/04/2026. Kiểm tra phòng học, ca học, giảng viên và các lưu ý cần chuẩn bị trước khi đến lớp.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button class="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-black text-slate-700 transition hover:bg-slate-50">
+                        <i class="bi bi-chevron-left mr-1"></i>
+                        Tuần trước
+                    </button>
+                    <button class="rounded-2xl bg-slate-900 px-4 py-2.5 text-sm font-black text-white transition hover:bg-blue-600">Tuần hiện tại</button>
+                    <button class="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-black text-slate-700 transition hover:bg-slate-50">
+                        Tuần sau
+                        <i class="bi bi-chevron-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-6 overflow-hidden rounded-[1.35rem] border border-slate-200">
+                <div class="grid min-w-[820px] grid-cols-7 bg-slate-50">
+                    @foreach (var day in new[] { "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật" })
+                    {
+                        <div class="border-b border-slate-200 px-4 py-4 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-500">@day</div>
+                    }
+                </div>
+
+                <div class="grid min-w-[820px] grid-cols-7 divide-x divide-slate-200 bg-white">
+                    <div class="min-h-[440px] space-y-3 p-3">
+                        <div class="rounded-[1.25rem] border border-blue-100 bg-blue-50 p-3">
+                            <p class="text-[11px] font-black uppercase tracking-[0.16em] text-blue-700">08:00 - 10:00</p>
+                            <p class="mt-2 text-sm font-black text-slate-900">IELTS Reading</p>
+                            <p class="mt-1 text-xs text-slate-500">Phòng B203</p>
+                            <p class="mt-3 text-xs font-semibold text-blue-700">Mang theo workbook Unit 6</p>
+                        </div>
+                    </div>
+
+                    <div class="min-h-[440px] space-y-3 p-3 bg-slate-50/50"></div>
+
+                    <div class="min-h-[440px] space-y-3 p-3">
+                        <div class="rounded-[1.25rem] border border-emerald-100 bg-emerald-50 p-3">
+                            <p class="text-[11px] font-black uppercase tracking-[0.16em] text-emerald-700">14:00 - 16:00</p>
+                            <p class="mt-2 text-sm font-black text-slate-900">TOEIC Practice</p>
+                            <p class="mt-1 text-xs text-slate-500">Phòng A203</p>
+                            <p class="mt-3 text-xs font-semibold text-emerald-700">Có kiểm tra đầu giờ 15 phút</p>
+                        </div>
+                    </div>
+
+                    <div class="min-h-[440px] space-y-3 p-3"></div>
+
+                    <div class="min-h-[440px] space-y-3 p-3">
+                        <div class="rounded-[1.25rem] border border-amber-100 bg-amber-50 p-3">
+                            <p class="text-[11px] font-black uppercase tracking-[0.16em] text-amber-700">18:00 - 20:00</p>
+                            <p class="mt-2 text-sm font-black text-slate-900">IELTS Speaking Pro</p>
+                            <p class="mt-1 text-xs text-slate-500">Phòng B204</p>
+                            <p class="mt-3 text-xs font-semibold text-amber-700">Đổi phòng học theo thông báo mới</p>
+                        </div>
+                    </div>
+
+                    <div class="min-h-[440px] space-y-3 p-3">
+                        <div class="rounded-[1.25rem] border border-fuchsia-100 bg-fuchsia-50 p-3">
+                            <p class="text-[11px] font-black uppercase tracking-[0.16em] text-fuchsia-700">08:00 - 10:00</p>
+                            <p class="mt-2 text-sm font-black text-slate-900">Workshop Communication</p>
+                            <p class="mt-1 text-xs text-slate-500">Phòng A101</p>
+                            <p class="mt-3 text-xs font-semibold text-fuchsia-700">Buổi học thử để trải nghiệm lớp mới</p>
+                        </div>
+                    </div>
+
+                    <div class="min-h-[440px] space-y-3 p-3 bg-slate-50/50"></div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="space-y-6">
+            <div class="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm">
+                <p class="text-[11px] font-black uppercase tracking-[0.18em] text-blue-600">Buổi học tiếp theo</p>
+                <h2 class="mt-2 text-xl font-black text-slate-900">IELTS Speaking Pro</h2>
+                <div class="mt-4 space-y-3 text-sm text-slate-600">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+                            <i class="bi bi-calendar-event"></i>
+                        </span>
+                        <span>Thứ 6, 18:00 - 20:00</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                            <i class="bi bi-geo-alt"></i>
+                        </span>
+                        <span>Phòng B204, Cơ sở chính</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                            <i class="bi bi-person-video3"></i>
+                        </span>
+                        <span>Giảng viên: Cô Linh</span>
+                    </div>
+                </div>
+                <div class="mt-5 flex gap-3">
+                    <a asp-area="Student" asp-controller="Course" asp-action="Index" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-black text-white transition hover:bg-blue-600">
+                        <i class="bi bi-journal-text"></i>
+                        Xem lớp học
+                    </a>
+                    <a asp-area="Student" asp-controller="Course" asp-action="Index" class="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-black text-slate-700 transition hover:border-blue-200 hover:text-blue-700">
+                        Danh sách lớp
+                    </a>
+                </div>
+            </div>
+
+            <div class="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm">
+                <p class="text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Việc cần làm</p>
+                <div class="mt-4 space-y-3">
+                    <div class="rounded-[1.25rem] bg-slate-50 p-4">
+                        <p class="text-sm font-black text-slate-900">Mang workbook Unit 6 cho buổi Reading</p>
+                        <p class="mt-1 text-xs text-slate-500">Chuẩn bị trước buổi học sáng Thứ 2</p>
+                    </div>
+                    <div class="rounded-[1.25rem] bg-slate-50 p-4">
+                        <p class="text-sm font-black text-slate-900">Xác nhận tham gia workshop cuối tuần</p>
+                        <p class="mt-1 text-xs text-slate-500">Khóa Communication Experience</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-[1.5rem] border border-slate-200 bg-slate-900 p-4 text-white shadow-sm">
+                <p class="text-[11px] font-black uppercase tracking-[0.18em] text-blue-100">Đăng ký thêm</p>
+                <h2 class="mt-2 text-xl font-black">Mở rộng lộ trình học</h2>
+                <p class="mt-3 text-sm leading-6 text-slate-300">
+                    Bạn có thể tham gia thêm lớp giao tiếp hoặc lớp luyện đề để tối ưu lịch học trực tiếp hiện tại.
+                </p>
+                <a asp-area="Student" asp-controller="Registration" asp-action="Course" class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-black text-slate-900 transition hover:bg-blue-50">
+                    Đăng ký lớp học
+                    <i class="bi bi-arrow-right-circle"></i>
+                </a>
+            </div>
+        </aside>
+    </section>
+</div>

@@ -1,0 +1,379 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="relative overflow-hidden bg-white">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(37,99,235,0.14),_transparent_34%),radial-gradient(circle_at_top_right,_rgba(15,23,42,0.05),_transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(16,185,129,0.12),_transparent_26%)]"></div>
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_520px]">
+            <div class="max-w-3xl">
+                <span class="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-5 py-2 text-xs font-bold uppercase tracking-widest text-brand-700">
+                    Trung tâm Anh ngữ TMN
+                </span>
+
+                <h1 class="mt-8 max-w-4xl font-display text-4xl font-extrabold leading-tight tracking-normal text-slate-900 sm:text-5xl lg:text-[3.45rem]">
+                    Học tiếng Anh có
+                    <span class="block text-brand-600 mt-2">lộ trình rõ ràng</span>
+                    <span class="block mt-2">không học lan man.</span>
+                </h1>
+
+                <p class="mt-8 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-loose">
+                    Nếu bạn đã từng học mãi nhưng không thấy tiến bộ, TMN giúp bạn bắt đầu lại theo cách có hệ thống hơn: kiểm tra đầu vào, xếp đúng lớp, xây đúng lộ trình và theo dõi tiến độ trong suốt quá trình học.
+                </p>
+
+                <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+                    <a asp-controller="Account" asp-action="Register" class="inline-flex items-center justify-center rounded-2xl bg-brand-600 px-8 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-soft transition hover:bg-brand-700">
+                        Đăng ký học thử
+                    </a>
+                    <a asp-controller="Consultation" asp-action="Index" class="inline-flex items-center justify-center rounded-2xl border border-slate-300 bg-white px-8 py-4 text-sm font-bold text-slate-700 transition hover:border-brand-300 hover:text-brand-700">
+                        Tư vấn miễn phí
+                    </a>
+                </div>
+
+                <div class="mt-10 flex flex-wrap gap-4 text-sm text-slate-600">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-5 py-2.5">
+                        <i class="bi bi-check2-circle text-brand-600 text-lg"></i>
+                        Test đầu vào trước khi xếp lớp
+                    </span>
+                    <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-5 py-2.5">
+                        <i class="bi bi-check2-circle text-brand-600 text-lg"></i>
+                        Lớp học tối đa 12 học viên
+                    </span>
+                    <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-5 py-2.5">
+                        <i class="bi bi-check2-circle text-brand-600 text-lg"></i>
+                        Theo dõi tiến độ theo từng giai đoạn
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid gap-6 sm:grid-cols-[1.05fr_0.95fr]">
+                <div class="relative overflow-hidden rounded-[2rem] shadow-soft sm:row-span-2">
+                    <img src="~/images/tmn-hero-main.jpg" alt="Học viên tại trung tâm TMN" class="h-full min-h-[460px] w-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-8 text-white">
+                        <p class="text-xs font-bold uppercase tracking-widest text-blue-100">Môi trường học tập</p>
+                        <h2 class="mt-3 text-2xl font-black leading-snug">Một nơi học đủ nghiêm túc để bạn đi đường dài.</h2>
+                    </div>
+                </div>
+
+                <div class="overflow-hidden rounded-[2rem] shadow-soft">
+                    <img src="~/images/tmn-hero-sub.jpg" alt="Giảng viên hỗ trợ học viên" class="h-60 w-full object-cover" />
+                </div>
+
+                <div class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
+                    <p class="text-xs font-bold uppercase tracking-widest text-brand-600">TMN phù hợp với</p>
+                    <div class="mt-5 space-y-4 text-sm leading-relaxed text-slate-600">
+                        <p>Học sinh cần nền tảng chắc và định hướng rõ.</p>
+                        <p>Sinh viên cần chứng chỉ để phục vụ học tập hoặc du học.</p>
+                        <p>Người đi làm muốn học hiệu quả trong quỹ thời gian giới hạn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="border-y border-slate-200 bg-slate-950 px-4 py-12 text-white sm:px-6 lg:px-8">
+    <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-3">
+        <div class="rounded-[1.75rem] border border-white/10 bg-white/5 p-8">
+            <div class="text-5xl font-black text-white">10+</div>
+            <p class="mt-4 text-xs font-bold uppercase tracking-widest text-blue-200">Năm kinh nghiệm</p>
+            <p class="mt-4 text-sm leading-relaxed text-slate-300">Xây dựng các chương trình tiếng Anh có lộ trình học tập rõ ràng và thực tế.</p>
+        </div>
+        <div class="rounded-[1.75rem] border border-white/10 bg-white/5 p-8">
+            <div class="text-5xl font-black text-white">5000+</div>
+            <p class="mt-4 text-xs font-bold uppercase tracking-widest text-blue-200">Học viên đã học</p>
+            <p class="mt-4 text-sm leading-relaxed text-slate-300">Nhiều mục tiêu khác nhau, từ nền tảng, giao tiếp đến các chứng chỉ học thuật.</p>
+        </div>
+        <div class="rounded-[1.75rem] border border-white/10 bg-white/5 p-8">
+            <div class="text-5xl font-black text-white">12</div>
+            <p class="mt-4 text-xs font-bold uppercase tracking-widest text-blue-200">Học viên mỗi lớp</p>
+            <p class="mt-4 text-sm leading-relaxed text-slate-300">Giữ sĩ số nhỏ để tăng tương tác, sửa bài kỹ hơn và theo sát từng người học.</p>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white px-4 py-20 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start">
+            <div>
+                <p class="text-sm font-bold uppercase tracking-widest text-brand-600">Cách TMN giúp bạn tiến bộ</p>
+                <h2 class="mt-4 text-3xl font-black leading-snug text-slate-900 sm:text-4xl">Một lộ trình học rõ từ điểm bắt đầu đến mục tiêu cuối.</h2>
+                <p class="mt-6 text-base leading-relaxed text-slate-600">
+                    TMN không để học viên học theo cảm tính. Mỗi giai đoạn đều có mục tiêu, cách học và mốc theo dõi cụ thể.
+                </p>
+            </div>
+
+            <div class="relative">
+                <div class="absolute left-6 top-0 hidden h-full w-px bg-slate-200 md:block"></div>
+                <div class="space-y-8">
+                    <article class="relative rounded-[2rem] border border-slate-200 bg-slate-50 p-8 md:pl-20">
+                        <div class="mb-6 md:absolute md:left-0 md:top-8 md:ml-0 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-lg font-black text-white md:-translate-x-1/2">1</div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-brand-600">Bước 1</p>
+                        <h3 class="mt-3 text-2xl font-black leading-snug text-slate-900">Kiểm tra đầu vào và xác định đúng điểm xuất phát</h3>
+                        <p class="mt-4 text-base leading-relaxed text-slate-600">Học viên được đánh giá trình độ trước khi vào lớp để tránh học sai cấp độ hoặc mất thời gian ở lộ trình không phù hợp.</p>
+                    </article>
+
+                    <article class="relative rounded-[2rem] border border-slate-200 bg-slate-50 p-8 md:pl-20">
+                        <div class="mb-6 md:absolute md:left-0 md:top-8 md:ml-0 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-lg font-black text-white md:-translate-x-1/2">2</div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-brand-600">Bước 2</p>
+                        <h3 class="mt-3 text-2xl font-black leading-snug text-slate-900">Xây lộ trình học theo mục tiêu thực tế</h3>
+                        <p class="mt-4 text-base leading-relaxed text-slate-600">Tùy vào mục tiêu IELTS, giao tiếp hay TOEIC, trung tâm sắp xếp nội dung học và nhịp độ phù hợp với quỹ thời gian của từng người.</p>
+                    </article>
+
+                    <article class="relative rounded-[2rem] border border-slate-200 bg-slate-50 p-8 md:pl-20">
+                        <div class="mb-6 md:absolute md:left-0 md:top-8 md:ml-0 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-lg font-black text-white md:-translate-x-1/2">3</div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-brand-600">Bước 3</p>
+                        <h3 class="mt-3 text-2xl font-black leading-snug text-slate-900">Theo dõi tiến độ và điều chỉnh khi cần</h3>
+                        <p class="mt-4 text-base leading-relaxed text-slate-600">Bài tập, kiểm tra định kỳ và phản hồi từ giáo viên giúp học viên luôn biết mình đang tiến đến đâu và cần cải thiện điểm nào.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="courses" class="bg-slate-50 px-4 py-20 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div class="max-w-3xl">
+                <p class="text-sm font-bold uppercase tracking-widest text-brand-600">Khóa học nổi bật</p>
+                <h2 class="mt-4 text-3xl font-black leading-snug text-slate-900 sm:text-4xl">Chọn đúng chương trình để học nhanh hơn và đi đúng hướng hơn</h2>
+            </div>
+            <a asp-controller="Home" asp-action="CourseDetail" class="inline-flex items-center text-base font-bold text-brand-700 transition hover:text-brand-800">
+                Xem toàn bộ khóa học
+                <i class="bi bi-arrow-right ml-2"></i>
+            </a>
+        </div>
+
+        <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_0.85fr]">
+            <article class="overflow-hidden rounded-[2.25rem] border border-slate-200 bg-white shadow-sm">
+                <div class="grid gap-0 lg:grid-cols-[0.95fr_1.05fr] h-full">
+                    <div class="overflow-hidden h-full">
+                        <img src="~/images/tmn-course-ielts.jpg" alt="Khóa học IELTS tại TMN" class="h-full min-h-[320px] w-full object-cover" />
+                    </div>
+                    <div class="p-8 sm:p-10 flex flex-col justify-center">
+                        <p class="text-xs font-bold uppercase tracking-widest text-brand-600">Khóa học trọng tâm</p>
+                        <h3 class="mt-4 text-3xl font-black text-slate-900">IELTS</h3>
+                        <p class="mt-5 text-base leading-relaxed text-slate-600">
+                            Dành cho học viên cần một lộ trình học rõ ràng từ nền tảng đến mức điểm mục tiêu, kết hợp học kỹ năng, sửa bài và luyện đề theo từng giai đoạn.
+                        </p>
+                        <div class="mt-8 grid gap-5 sm:grid-cols-2">
+                            <div class="rounded-2xl bg-slate-50 p-5">
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Ai nên học?</p>
+                                <p class="mt-3 text-sm leading-relaxed text-slate-700">Học sinh, sinh viên hoặc người đi làm cần chứng chỉ IELTS cho học tập, công việc hoặc du học.</p>
+                            </div>
+                            <div class="rounded-2xl bg-slate-50 p-5">
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Kết quả hướng tới</p>
+                                <p class="mt-3 text-sm leading-relaxed text-slate-700">Tiến bộ theo từng band mục tiêu, biết rõ mình đang yếu ở kỹ năng nào và cách cải thiện.</p>
+                            </div>
+                        </div>
+                        <a asp-controller="Home" asp-action="CourseDetail" class="mt-8 inline-flex items-center justify-center rounded-2xl bg-slate-900 px-6 py-4 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-slate-700">
+                            Xem chi tiết khóa IELTS
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <div class="grid gap-8">
+                <article class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
+                    <h3 class="text-2xl font-black text-slate-900">Tiếng Anh giao tiếp</h3>
+                    <p class="mt-4 text-base leading-relaxed text-slate-600">Tập trung vào phản xạ, phát âm và khả năng sử dụng tiếng Anh tự nhiên trong đời sống và công việc.</p>
+                    <div class="mt-6 space-y-4 text-base leading-relaxed text-slate-700">
+                        <p><span class="font-bold">Ai nên học:</span> Người đi làm, sinh viên cần giao tiếp tự tin hơn.</p>
+                        <p><span class="font-bold">Kết quả:</span> Nói tự nhiên hơn, phản xạ nhanh hơn trong tình huống thực tế.</p>
+                    </div>
+                    <a asp-controller="Consultation" asp-action="Index" class="mt-6 inline-flex items-center text-base font-bold text-brand-700 hover:text-brand-800">
+                        Xem chi tiết
+                        <i class="bi bi-arrow-right ml-2"></i>
+                    </a>
+                </article>
+
+                <article class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
+                    <h3 class="text-2xl font-black text-slate-900">Thiếu nhi &amp; TOEIC</h3>
+                    <p class="mt-4 text-base leading-relaxed text-slate-600">Các chương trình dành cho học viên cần xây nền tảng sớm hoặc hướng tới đầu ra cụ thể cho học tập và công việc.</p>
+                    <div class="mt-6 space-y-4 text-base leading-relaxed text-slate-700">
+                        <p><span class="font-bold">Ai nên học:</span> Học sinh nhỏ tuổi hoặc người cần mục tiêu đầu ra rõ ràng.</p>
+                        <p><span class="font-bold">Kết quả:</span> Nền tảng chắc hơn, học có định hướng hơn và dễ đo tiến độ hơn.</p>
+                    </div>
+                    <a asp-controller="Consultation" asp-action="Index" class="mt-6 inline-flex items-center text-base font-bold text-brand-700 hover:text-brand-800">
+                        Nhận tư vấn khóa phù hợp
+                        <i class="bi bi-arrow-right ml-2"></i>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white px-4 py-20 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        <div class="max-w-3xl">
+            <p class="text-sm font-bold uppercase tracking-widest text-brand-600">Điểm khác biệt</p>
+            <h2 class="mt-4 text-3xl font-black leading-snug text-slate-900 sm:text-4xl">TMN không dạy theo kiểu đại trà, mà tổ chức việc học theo hệ thống rõ ràng</h2>
+        </div>
+
+        <div class="mt-10 grid gap-8 lg:grid-cols-3">
+            <article class="rounded-[2rem] border border-slate-200 bg-slate-50 p-8">
+                <p class="text-sm font-bold uppercase tracking-widest text-brand-600">01</p>
+                <h3 class="mt-4 text-2xl font-black text-slate-900">Xếp đúng trình độ ngay từ đầu</h3>
+                <p class="mt-5 text-base leading-relaxed text-slate-600">Người học không bị đưa vào lớp quá dễ hoặc quá khó. Việc bắt đầu đúng giúp tiết kiệm thời gian và giữ động lực lâu hơn.</p>
+            </article>
+
+            <article class="rounded-[2rem] border border-slate-200 bg-slate-50 p-8">
+                <p class="text-sm font-bold uppercase tracking-widest text-brand-600">02</p>
+                <h3 class="mt-4 text-2xl font-black text-slate-900">Học có mốc tiến độ cụ thể</h3>
+                <p class="mt-5 text-base leading-relaxed text-slate-600">Mỗi giai đoạn học đều có mục tiêu rõ ràng, bài tập đi kèm và phản hồi cụ thể để học viên biết mình đang tiến bộ ở đâu.</p>
+            </article>
+
+            <article class="rounded-[2rem] border border-slate-200 bg-slate-50 p-8">
+                <p class="text-sm font-bold uppercase tracking-widest text-brand-600">03</p>
+                <h3 class="mt-4 text-2xl font-black text-slate-900">Lớp nhỏ để tăng chất lượng theo sát</h3>
+                <p class="mt-5 text-base leading-relaxed text-slate-600">Sĩ số tối đa 12 học viên giúp giáo viên sửa kỹ hơn, hỗ trợ nhanh hơn và giảm cảm giác bị bỏ lại phía sau trong quá trình học.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="bg-slate-50 px-4 py-20 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div class="max-w-3xl">
+                <p class="text-sm font-bold uppercase tracking-widest text-brand-600">Kết quả từ học viên</p>
+                <h2 class="mt-4 text-3xl font-black leading-snug text-slate-900 sm:text-4xl">Những phản hồi có kết quả cụ thể, không chỉ là cảm nhận chung</h2>
+            </div>
+            <div class="text-base text-slate-500">Kéo ngang trên mobile để xem thêm</div>
+        </div>
+
+        <div class="mt-10 flex gap-8 overflow-x-auto pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <article class="min-w-[360px] flex-1 rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-slate-200">
+                <div class="flex items-center gap-5">
+                    <img src="~/images/tmn-student-minhan.jpg" alt="Học viên Minh An" class="h-16 w-16 rounded-2xl object-cover" />
+                    <div>
+                        <h3 class="font-black text-lg text-slate-900">Minh An</h3>
+                        <p class="text-sm text-slate-500 mt-1">IELTS 5.0 → 7.0</p>
+                        <div class="mt-2 flex gap-1 text-amber-400">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-6 text-base leading-relaxed text-slate-600">
+                    “Điều mình thấy khác biệt là giáo viên không chỉ chấm điểm mà còn chỉ rõ mình đang yếu ở đâu và cần sửa như thế nào. Nhờ vậy mình tiến bộ đều hơn từng tháng.”
+                </p>
+            </article>
+
+            <article class="min-w-[360px] flex-1 rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-slate-200">
+                <div class="flex items-center gap-5">
+                    <img src="~/images/tmn-student-khanhlinh.jpg" alt="Học viên Khánh Linh" class="h-16 w-16 rounded-2xl object-cover" />
+                    <div>
+                        <h3 class="font-black text-lg text-slate-900">Khánh Linh</h3>
+                        <p class="text-sm text-slate-500 mt-1">Giao tiếp tự tin hơn sau 3 tháng</p>
+                        <div class="mt-2 flex gap-1 text-amber-400">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-6 text-base leading-relaxed text-slate-600">
+                    “Lớp không đông nên mình có nhiều thời gian thực hành hơn. Sau vài tháng học, mình bớt ngại nói và phản xạ tốt hơn rõ rệt trong môi trường làm việc.”
+                </p>
+            </article>
+
+            <article class="min-w-[360px] flex-1 rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-slate-200">
+                <div class="flex items-center gap-5">
+                    <img src="~/images/tmn-student-hoangnam.jpg" alt="Học viên Hoàng Nam" class="h-16 w-16 rounded-2xl object-cover object-[center_22%]" />
+                    <div>
+                        <h3 class="font-black text-lg text-slate-900">Hoàng Nam</h3>
+                        <p class="text-sm text-slate-500 mt-1">TOEIC 550 → 815</p>
+                        <div class="mt-2 flex gap-1 text-amber-400">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-6 text-base leading-relaxed text-slate-600">
+                    “TMN cho mình cảm giác học rất có hệ thống. Mình biết từng giai đoạn mình cần làm gì nên không bị học rời rạc như trước.”
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white px-4 py-20 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div class="max-w-3xl">
+                <p class="text-sm font-bold uppercase tracking-widest text-brand-600">Đội ngũ giáo viên</p>
+                <h2 class="mt-4 text-3xl font-black leading-snug text-slate-900 sm:text-4xl">Đội ngũ đồng hành trực tiếp với kết quả học tập của bạn</h2>
+            </div>
+            <a asp-controller="Home" asp-action="Teachers" class="inline-flex items-center text-base font-bold text-brand-700 transition hover:text-brand-800">
+                Xem hồ sơ giáo viên
+                <i class="bi bi-arrow-right ml-2"></i>
+            </a>
+        </div>
+
+        <div class="mt-10 grid gap-8 md:grid-cols-3">
+            <article class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+                <div class="aspect-[4/4.2] overflow-hidden">
+                    <img src="~/images/tmn-teacher-manh.jpg" alt="Giảng viên Nguyễn Trọng Mạnh" class="h-full w-full object-cover transition duration-500 hover:scale-105" />
+                </div>
+                <div class="p-8">
+                    <h3 class="text-xl font-black text-slate-900">Nguyễn Trọng Mạnh</h3>
+                    <p class="mt-3 text-sm font-semibold text-brand-600">IELTS 8.5 • Writing &amp; Speaking</p>
+                    <p class="mt-4 text-base leading-relaxed text-slate-600">Theo sát các lớp mục tiêu cao, nổi bật ở khả năng sửa bài chi tiết và định hướng chiến lược học.</p>
+                </div>
+            </article>
+
+            <article class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+                <div class="aspect-[4/4.2] overflow-hidden">
+                    <img src="~/images/tmn-teacher-duy.jpg" alt="Giảng viên Nguyễn Khánh Duy" class="h-full w-full object-cover transition duration-500 hover:scale-105" />
+                </div>
+                <div class="p-8">
+                    <h3 class="text-xl font-black text-slate-900">Nguyễn Khánh Duy</h3>
+                    <p class="mt-3 text-sm font-semibold text-emerald-600">IELTS 8.0 • Nền tảng &amp; Pre-IELTS</p>
+                    <p class="mt-4 text-base leading-relaxed text-slate-600">Phù hợp với học viên cần củng cố ngữ pháp, từ vựng và xây nền tảng chắc trước khi học nâng cao.</p>
+                </div>
+            </article>
+
+            <article class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+                <div class="aspect-[4/4.2] overflow-hidden">
+                    <img src="~/images/tmn-teacher-my.jpg" alt="Giảng viên Nguyễn Hoàng My" class="h-full w-full object-cover object-[center_22%] transition duration-500 hover:scale-105" />
+                </div>
+                <div class="p-8">
+                    <h3 class="text-xl font-black text-slate-900">Nguyễn Hoàng My</h3>
+                    <p class="mt-3 text-sm font-semibold text-cyan-700">IELTS 8.0 • Chiến lược làm bài</p>
+                    <p class="mt-4 text-base leading-relaxed text-slate-600">Tập trung vào chiến lược thi, quản lý thời gian và tối ưu hiệu suất trong giai đoạn nước rút.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="bg-slate-50 px-4 py-20 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+        <div class="overflow-hidden rounded-[2.25rem] bg-slate-950 px-8 py-12 text-white shadow-soft sm:px-12 lg:px-16 lg:py-16">
+            <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center">
+                <div class="max-w-3xl">
+                    <p class="text-sm font-bold uppercase tracking-widest text-blue-200">Bắt đầu đúng ngay từ bây giờ</p>
+                    <h2 class="mt-4 text-3xl font-black leading-snug sm:text-4xl">Đăng ký test trình độ miễn phí để biết chính xác bạn nên học từ đâu</h2>
+                    <p class="mt-6 text-lg leading-relaxed text-slate-300">
+                        Số lượng lớp có giới hạn để giữ sĩ số nhỏ. Nếu bạn muốn được tư vấn đúng lộ trình thay vì học thử theo cảm tính, đây là bước nên làm trước tiên.
+                    </p>
+                </div>
+
+                <div class="rounded-[2rem] border border-white/10 bg-white/5 p-8">
+                    <div class="space-y-4">
+                        <a asp-controller="Consultation" asp-action="Index" class="inline-flex w-full items-center justify-center rounded-2xl bg-brand-600 px-6 py-4 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-brand-700">
+                            Đăng ký test trình độ miễn phí
+                        </a>
+                        <a asp-controller="Account" asp-action="Register" class="inline-flex w-full items-center justify-center rounded-2xl border border-white/20 px-6 py-4 text-sm font-bold text-white transition hover:bg-white/10">
+                            Tạo tài khoản học thử
+                        </a>
+                    </div>
+
+                    <div class="mt-6 rounded-2xl bg-white/5 p-5 text-base leading-relaxed text-slate-300">
+                        Hỗ trợ phản hồi nhanh, kiểm tra đầu vào và gợi ý lớp học phù hợp với mục tiêu thực tế của bạn.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

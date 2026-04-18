@@ -1,0 +1,374 @@
+@{
+    ViewData["Title"] = "Tài chính";
+    ViewData["NavId"] = "finance";
+}
+
+<div class="max-w-7xl mx-auto space-y-5">
+    <section class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-white/60 backdrop-blur-md border border-slate-200/60 rounded-2xl p-4 shadow-sm">
+        <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Admin</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span class="text-brand-600">Tài chính</span>
+            </div>
+            <h1 class="text-xl font-bold text-slate-900 tracking-tight">Quản lý tài chính</h1>
+            <p class="text-xs text-slate-500 max-w-xl">
+                Theo dõi thu học phí, chi lương, chi phí trung tâm và báo cáo tài chính trong một màn hình.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <a href="finance-report.html"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 text-slate-700 rounded-lg shadow-sm hover:bg-slate-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true">
+                    <path d="M12 15V3" />
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <path d="m7 10 5 5 5-5" />
+                </svg>
+                Xuất báo cáo
+            </a>
+            <a href="finance-entry.html"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-gradient-to-r from-brand-600 to-indigo-600 text-white rounded-lg shadow-md shadow-brand-500/20 hover:from-brand-700 hover:to-indigo-700 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                Thêm ghi nhận tài chính
+            </a>
+        </div>
+    </section>
+
+    <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <article class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+            <p class="text-xs text-slate-500">Học phí đã thu</p>
+            <h3 class="mt-2 text-2xl font-semibold text-slate-950">$68,400</h3>
+            <p class="mt-3 text-xs text-emerald-600">Thu từ học viên đang hoạt động trong tháng này</p>
+        </article>
+        <article class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+            <p class="text-xs text-slate-500">Chi phí vận hành</p>
+            <h3 class="mt-2 text-2xl font-semibold text-slate-950">$21,150</h3>
+            <p class="mt-3 text-xs text-slate-500">Lương, tiền thuê, tài liệu và tiện ích</p>
+        </article>
+        <article class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+            <p class="text-xs text-slate-500">Học phí chờ thu</p>
+            <h3 class="mt-2 text-2xl font-semibold text-slate-950">$4,980</h3>
+            <p class="mt-3 text-xs text-amber-600">9 hóa đơn học viên cần theo dõi</p>
+        </article>
+        <article class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+            <p class="text-xs text-slate-500">Số dư ròng</p>
+            <h3 class="mt-2 text-2xl font-semibold text-slate-950">$47,250</h3>
+            <p class="mt-3 text-xs text-emerald-600">Biên lợi nhuận tốt sau chi phí hiện tại</p>
+        </article>
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h2 class="text-lg font-semibold text-slate-950">Chức năng tài chính</h2>
+                <p class="mt-1 text-xs text-slate-500">Các khu vực chính cho thu học phí, xử lý chi phí và báo cáo.</p>
+            </div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-600 border border-emerald-100">3 mảng tài chính</span>
+        </div>
+
+        <div class="mt-4 grid gap-3 lg:grid-cols-3">
+            <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-emerald-600 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+                        <path d="M12 2v20" />
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14.5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                </div>
+                <h3 class="mt-3 text-base font-semibold text-slate-950">Thu</h3>
+                <p class="mt-1 text-xs leading-5 text-slate-600">Thu học phí, lệ phí đăng ký và các khoản thanh toán khác của học viên.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <a href="collect-tuition.html" class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Thu học phí</a>
+                    <a href="tuition-invoices.html" class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Xem hóa đơn</a>
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-rose-200 bg-rose-50/60 p-4">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-rose-600 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+                        <path d="M12 2v20" />
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14.5a3.5 3.5 0 0 1 0 7H6" />
+                        <path d="m5 19 14-14" />
+                    </svg>
+                </div>
+                <h3 class="mt-3 text-base font-semibold text-slate-950">Chi</h3>
+                <p class="mt-1 text-xs leading-5 text-slate-600">Xử lý lương giáo viên và các chi phí vận hành hằng ngày.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <a href="expense-management.html" class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Ghi nhận chi phí</a>
+                    <a href="payroll-management.html" class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Chạy bảng lương</a>
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-blue-200 bg-blue-50/60 p-4">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+                        <path d="M3 3v18h18" />
+                        <path d="M7 14 10 11 13 13 17 8" />
+                    </svg>
+                </div>
+                <h3 class="mt-3 text-base font-semibold text-slate-950">Báo cáo - Thống kê</h3>
+                <p class="mt-1 text-xs leading-5 text-slate-600">Xem doanh thu, chi phí, công nợ và hiệu quả hoạt động.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <a href="finance-report.html" class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Mở báo cáo</a>
+                    <a href="finance-report.html" class="inline-flex items-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800">Xuất CSV</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
+        <article class="space-y-5">
+            <div class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-semibold text-slate-950">Tổng quan tài chính</h2>
+                        <p class="mt-1 text-xs text-slate-500">Báo cáo nhanh về thu học phí, bảng lương và mức chi phí vận hành.</p>
+                    </div>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600">Tháng này</span>
+                </div>
+                <div class="mt-5 space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-slate-700">Tỷ lệ thu học phí</span>
+                            <span class="font-semibold text-emerald-600">86%</span>
+                        </div>
+                        <div class="mt-2 h-2 rounded-full bg-slate-100">
+                            <div class="h-2 w-[86%] rounded-full bg-emerald-500"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-slate-700">Tiến độ bảng lương</span>
+                            <span class="font-semibold text-blue-600">72%</span>
+                        </div>
+                        <div class="mt-2 h-2 rounded-full bg-slate-100">
+                            <div class="h-2 w-[72%] rounded-full bg-blue-500"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-slate-700">Mức sử dụng ngân sách chi</span>
+                            <span class="font-semibold text-amber-600">64%</span>
+                        </div>
+                        <div class="mt-2 h-2 rounded-full bg-slate-100">
+                            <div class="h-2 w-[64%] rounded-full bg-amber-500"></div>
+                        </div>
+                    </div>
+                    <div class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-3">
+                        <p class="text-xs font-semibold text-amber-800">Ghi chú quản trị</p>
+                        <p class="mt-1 text-xs leading-5 text-amber-700">Có 3 hóa đơn học phí quá hạn và 2 khoản lương vẫn cần duyệt trong tuần này.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200/60 shadow-sm overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-slate-50/50">
+                    <div>
+                        <h2 class="text-lg font-semibold text-slate-950">Thu học phí</h2>
+                        <p class="mt-1 text-xs text-slate-500">Giao diện quản lý hóa đơn học viên, biên nhận và các khoản học phí cần theo dõi.</p>
+                    </div>
+                    <div class="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+                        <input class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20" type="date" value="2026-04-01" />
+                        <input class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20" type="date" value="2026-04-30" />
+                        <select class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                            <option>Tất cả lớp</option>
+                            <option>IELTS Foundation 2</option>
+                            <option>Teen Speaking B1</option>
+                        </select>
+                        <select class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                            <option>Tất cả trạng thái</option>
+                            <option>Đã thanh toán</option>
+                            <option>Chờ thanh toán</option>
+                            <option>Quá hạn</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-[13px]">
+                        <thead class="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider font-semibold border-b border-slate-200/60">
+                            <tr>
+                                <th class="px-4 py-3">Học viên</th>
+                                <th class="px-4 py-3">Lớp</th>
+                                <th class="px-4 py-3">Hạn thanh toán</th>
+                                <th class="px-4 py-3">Số tiền</th>
+                                <th class="px-4 py-3">Trạng thái</th>
+                                <th class="px-4 py-3 text-right">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-600">
+                            <tr class="hover:bg-slate-50/50 transition-colors">
+                                <td class="px-4 py-3">
+                                    <div class="font-semibold text-slate-900">Emma Nguyen</div>
+                                    <div class="text-[11px] text-slate-500">INV-24031</div>
+                                </td>
+                                <td class="px-4 py-3">IELTS Foundation 2</td>
+                                <td class="px-4 py-3">05/04/2026</td>
+                                <td class="px-4 py-3 font-medium text-slate-900">$320</td>
+                                <td class="px-4 py-3">
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-emerald-50 text-emerald-600 border-emerald-100">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                        Đã thanh toán
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3 text-right">
+                                    <button class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-brand-600"
+                                            data-toast-message="Đã mở biên nhận">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+                                            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50 transition-colors">
+                                <td class="px-4 py-3">
+                                    <div class="font-semibold text-slate-900">Liam Carter</div>
+                                    <div class="text-[11px] text-slate-500">INV-24032</div>
+                                </td>
+                                <td class="px-4 py-3">Teen Speaking B1</td>
+                                <td class="px-4 py-3">06/04/2026</td>
+                                <td class="px-4 py-3 font-medium text-slate-900">$280</td>
+                                <td class="px-4 py-3">
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-amber-50 text-amber-600 border-amber-100">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                        Chờ thanh toán
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3 text-right">
+                                    <button class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-brand-600"
+                                            data-toast-message="Đã gửi nhắc nhở đến gia đình">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+                                            <path d="M22 2 11 13" />
+                                            <path d="M22 2 15 22 11 13 2 9 22 2z" />
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50 transition-colors">
+                                <td class="px-4 py-3">
+                                    <div class="font-semibold text-slate-900">Noah Lee</div>
+                                    <div class="text-[11px] text-slate-500">INV-24033</div>
+                                </td>
+                                <td class="px-4 py-3">IELTS Foundation 2</td>
+                                <td class="px-4 py-3">03/04/2026</td>
+                                <td class="px-4 py-3 font-medium text-slate-900">$320</td>
+                                <td class="px-4 py-3">
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-red-50 text-red-600 border-red-100">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                        Quá hạn
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3 text-right">
+                                    <button class="inline-flex h-8 w-8 items-center justify-center rounded-md text-amber-600 hover:bg-amber-50"
+                                            data-toast-message="Đã tạo tác vụ thu nợ">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+                                            <path d="M12 8v4" />
+                                            <path d="M12 16h.01" />
+                                            <circle cx="12" cy="12" r="10" />
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </article>
+
+        <article class="space-y-5">
+            <div class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-semibold text-slate-950">Ghi nhận thu / chi</h2>
+                        <p class="mt-1 text-xs text-slate-500">Sử dụng một biểu mẫu cho cả thu học phí và ghi nhận chi phí.</p>
+                    </div>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-600 border border-blue-100">Biểu mẫu dùng chung</span>
+                </div>
+
+                <form class="mt-5 grid gap-3">
+                    <div class="grid gap-3 md:grid-cols-2">
+                        <label>
+                            <span class="mb-1.5 block text-xs font-medium text-slate-700">Loại ghi nhận</span>
+                            <select class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                                <option>Thu - Học phí</option>
+                                <option>Thu - Lệ phí đăng ký</option>
+                                <option>Chi - Lương</option>
+                                <option>Chi - Chi phí vận hành</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span class="mb-1.5 block text-xs font-medium text-slate-700">Ngày</span>
+                            <input class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20" type="date" value="2026-04-06" />
+                        </label>
+                    </div>
+                    <label>
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Học viên / giáo viên liên quan</span>
+                        <input class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20" placeholder="Emma Nguyen hoặc Emily Reed" />
+                    </label>
+                    <label>
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Số tiền</span>
+                        <input class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20" value="$320" />
+                    </label>
+                    <label>
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Mô tả</span>
+                        <input class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20" value="Thanh toán học phí tháng 4 cho IELTS Foundation 2" />
+                    </label>
+                    <label>
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Trạng thái</span>
+                        <select class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                            <option>Đã thanh toán</option>
+                            <option>Chờ thanh toán</option>
+                            <option>Quá hạn</option>
+                        </select>
+                    </label>
+                    <div class="flex justify-end gap-2 pt-1">
+                        <a href="finance.html" class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Hủy</a>
+                        <a href="finance-entry.html" class="inline-flex items-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800">Lưu ghi nhận</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+                <h2 class="text-lg font-semibold text-slate-950">Thao tác tài chính nhanh</h2>
+                <div class="mt-4 space-y-3">
+                    <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3">
+                        <div>
+                            <p class="text-sm font-medium text-slate-900">Thu học phí</p>
+                            <p class="text-xs text-slate-500">Ghi nhận thanh toán học phí và in biên nhận cho học viên.</p>
+                        </div>
+                        <a href="collect-tuition.html" class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Mở</a>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3">
+                        <div>
+                            <p class="text-sm font-medium text-slate-900">Chi lương giáo viên</p>
+                            <p class="text-xs text-slate-500">Tạo hoặc xác nhận chi lương cho kỳ bảng lương hiện tại.</p>
+                        </div>
+                        <a href="payroll-management.html" class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Mở</a>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3">
+                        <div>
+                            <p class="text-sm font-medium text-slate-900">Mở báo cáo</p>
+                            <p class="text-xs text-slate-500">Xem thống kê, xuất tổng hợp và so sánh hiệu quả theo tháng.</p>
+                        </div>
+                        <a href="finance-report.html" class="inline-flex items-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800">Xuất</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+</div>

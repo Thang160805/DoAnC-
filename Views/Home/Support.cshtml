@@ -1,0 +1,47 @@
+<section class="px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div class="rounded-[2rem] bg-brand-600 p-8 text-white shadow-soft">
+            <h2 class="text-3xl font-black">Kết nối với chúng tôi</h2>
+            <p class="mt-4 leading-8 text-blue-100">
+                Để lại thông tin, đội ngũ tư vấn của ABC Center sẽ gọi lại cho bạn trong vòng 15 phút để hỗ trợ chọn khóa học phù hợp.
+            </p>
+            <ul class="mt-8 space-y-4 text-sm text-blue-50">
+                <li class="flex items-center gap-3">
+                    <i class="bi bi-geo-alt text-lg"></i>
+                    <span>Địa chỉ: 123 Đường ABC, Hà Nội</span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="bi bi-telephone text-lg"></i>
+                    <span>Hotline: 0123 456 789</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="rounded-[2rem] bg-white p-8 shadow-soft">
+            <h2 class="text-2xl font-black text-slate-900">Yêu cầu tư vấn miễn phí</h2>
+            <form action="/TuVan/GuiThongTin" method="post" class="mt-6 space-y-4">
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">Họ và tên</label>
+                    <input type="text" placeholder="Nhập tên của bạn"
+                           class="block w-full rounded-2xl border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-brand-500 focus:ring-brand-500" />
+                </div>
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">Số điện thoại</label>
+                    <input type="tel" placeholder="Số điện thoại liên lạc"
+                           class="block w-full rounded-2xl border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-brand-500 focus:ring-brand-500" />
+                </div>
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">Khóa học quan tâm</label>
+                    <select class="block w-full rounded-2xl border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-brand-500 focus:ring-brand-500">
+                        <option selected>Chọn khóa học...</option>
+                        <option>Lập trình Web</option>
+                        <option>Tiếng Anh giao tiếp</option>
+                    </select>
+                </div>
+                <button type="submit" class="inline-flex w-full items-center justify-center rounded-2xl bg-rose-600 px-4 py-3 text-sm font-bold uppercase tracking-[0.18em] text-white transition hover:bg-rose-700">
+                    Gửi yêu cầu
+                </button>
+            </form>
+        </div>
+    </div>
+</section>

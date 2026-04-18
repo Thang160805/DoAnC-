@@ -1,0 +1,217 @@
+@{
+    ViewData["Title"] = "Lịch dạy";
+    ViewData["NavId"] = "schedule";
+}
+
+<div class="mx-auto max-w-7xl space-y-5">
+    <section class="flex flex-col gap-3 rounded-2xl border border-slate-200/60 bg-white/60 p-4 shadow-sm backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                <span class="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600">Teacher</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span class="text-primary-700">Lịch dạy</span>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight text-slate-900">Kế hoạch giảng dạy</h1>
+            <p class="max-w-xl text-xs text-slate-500">
+                Giao diện lịch dạy được thu gọn để đồng bộ với các trang quản lý dạng bảng trong khu vực Admin.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5">
+                    <path d="M3 3v18h18" />
+                    <path d="M7 12h3v6H7z" />
+                    <path d="M14 8h3v10h-3z" />
+                </svg>
+                Tuần này
+            </button>
+
+            <a asp-area="Teacher" asp-controller="Attendance" asp-action="Index" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    <path d="M8 13h8" />
+                    <path d="M8 17h5" />
+                </svg>
+                Xuất thời khóa biểu
+            </a>
+        </div>
+    </section>
+
+    <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <article class="rounded-xl border border-slate-200/60 bg-white p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Tổng số ca dạy</p>
+            <p class="mt-3 text-2xl font-bold text-slate-950">12</p>
+            <p class="mt-1 text-xs text-slate-500">Trong 6 ngày làm việc</p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200/60 bg-white p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Lớp phụ trách</p>
+            <p class="mt-3 text-2xl font-bold text-slate-950">5</p>
+            <p class="mt-1 text-xs text-slate-500">Kids, Teens và IELTS</p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200/60 bg-white p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Buổi gần nhất</p>
+            <p class="mt-3 text-2xl font-bold text-slate-950">14:30</p>
+            <p class="mt-1 text-xs text-slate-500">Communication 401</p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200/60 bg-white p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Phòng sử dụng</p>
+            <p class="mt-3 text-2xl font-bold text-slate-950">3</p>
+            <p class="mt-1 text-xs text-slate-500">203, 305 và 402</p>
+        </article>
+    </section>
+
+    <section class="overflow-hidden rounded-xl border border-slate-200/60 bg-white shadow-sm">
+        <div class="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="space-y-1">
+                <h2 class="text-sm font-semibold text-slate-900">Lịch dạy trong tuần</h2>
+                <p class="text-xs text-slate-500">Danh sách các buổi học được trình bày gọn theo dạng bảng.</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50">
+                    Danh sách
+                </button>
+                <button type="button" class="rounded-lg border border-transparent px-3 py-1.5 text-[13px] font-medium text-slate-500 transition-colors hover:bg-slate-100">
+                    Lưới
+                </button>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-[13px]">
+                <thead class="border-b border-slate-200/60 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <tr>
+                        <th class="px-4 py-3">Buổi học</th>
+                        <th class="px-4 py-3">Thời gian</th>
+                        <th class="px-4 py-3">Phòng</th>
+                        <th class="px-4 py-3">Trạng thái</th>
+                        <th class="px-4 py-3 text-right">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-600">
+                    <tr class="hover:bg-slate-50/50">
+                        <td class="px-4 py-3">
+                            <div class="font-semibold text-slate-900">Kids Movers 02</div>
+                            <div class="text-[11px] text-slate-500">Thứ 2 • Vocabulary review</div>
+                        </td>
+                        <td class="px-4 py-3">08:00 - 09:30</td>
+                        <td class="px-4 py-3">203</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-100 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+                                Đúng lịch
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                            <a asp-area="Teacher" asp-controller="Attendance" asp-action="Index" class="text-xs font-medium text-primary-700 hover:text-primary-800">
+                                Điểm danh
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50/50">
+                        <td class="px-4 py-3">
+                            <div class="font-semibold text-slate-900">Communication 401</div>
+                            <div class="text-[11px] text-slate-500">Thứ 2 • Pronunciation drills</div>
+                        </td>
+                        <td class="px-4 py-3">14:30 - 16:00</td>
+                        <td class="px-4 py-3">402</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center gap-1.5 rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+                                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+                                Sắp diễn ra
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                            <a asp-area="Teacher" asp-controller="Profile" asp-action="Index" class="text-xs font-medium text-primary-700 hover:text-primary-800">
+                                Chuẩn bị
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50/50">
+                        <td class="px-4 py-3">
+                            <div class="font-semibold text-slate-900">Pre-IELTS 01</div>
+                            <div class="text-[11px] text-slate-500">Thứ 3 • Reading strategy</div>
+                        </td>
+                        <td class="px-4 py-3">10:00 - 11:30</td>
+                        <td class="px-4 py-3">305</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+                                Ngày mai
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                            <a asp-area="Teacher" asp-controller="Schedule" asp-action="Index" class="text-xs font-medium text-primary-700 hover:text-primary-800">
+                                Xem lại
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50/50">
+                        <td class="px-4 py-3">
+                            <div class="font-semibold text-slate-900">Teens B1 03</div>
+                            <div class="text-[11px] text-slate-500">Thứ 5 • Grammar revision</div>
+                        </td>
+                        <td class="px-4 py-3">18:00 - 19:30</td>
+                        <td class="px-4 py-3">204</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center gap-1.5 rounded-md border border-amber-100 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
+                                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+                                Cần tài liệu
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                            <a asp-area="Teacher" asp-controller="Profile" asp-action="Index" class="text-xs font-medium text-primary-700 hover:text-primary-800">
+                                Chuẩn bị
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="grid gap-5 xl:grid-cols-[0.9fr_1.1fr]">
+        <section class="rounded-xl border border-slate-200/60 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-sm font-semibold text-slate-900">Hôm nay</h2>
+                    <p class="text-xs text-slate-500">Các ca dạy trong ngày.</p>
+                </div>
+                <a asp-area="Teacher" asp-controller="Attendance" asp-action="Index" class="text-xs font-medium text-primary-700 hover:text-primary-800">
+                    Mở điểm danh
+                </a>
+            </div>
+
+            <div class="mt-3 space-y-2">
+                <div class="rounded-lg bg-slate-50 px-3 py-3">
+                    <p class="text-xs font-semibold text-slate-900">Kids Movers 02</p>
+                    <p class="mt-1 text-xs text-slate-500">08:00 - 09:30 • Phòng 203 • Đã hoàn thành</p>
+                </div>
+                <div class="rounded-lg border border-primary-100 bg-primary-50 px-3 py-3">
+                    <p class="text-xs font-semibold text-slate-900">Communication 401</p>
+                    <p class="mt-1 text-xs text-slate-600">14:30 - 16:00 • Phòng 402 • Buổi tiếp theo</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="rounded-xl border border-slate-200/60 bg-white p-4 shadow-sm">
+            <h2 class="text-sm font-semibold text-slate-900">Ghi chú chuẩn bị</h2>
+            <div class="mt-3 space-y-2">
+                <div class="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">In worksheet Unit 6 cho lớp Communication 401.</div>
+                <div class="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">Kiểm tra loa và máy chiếu tại phòng 402 trước giờ học.</div>
+                <div class="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">Hoàn thành nhận xét buổi học cho lớp Kids Movers 02.</div>
+                <div class="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">Rà soát lại giáo án cho lớp Pre-IELTS 01.</div>
+            </div>
+        </section>
+    </section>
+</div>

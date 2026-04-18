@@ -1,0 +1,597 @@
+@using TTTA.Areas.Admin.Models.Course
+@using TTTA.Models
+
+@{
+    ViewData["Title"] = "Lịch học";
+    ViewData["NavId"] = "schedule";
+
+    var courseOptions = ViewBag.CourseOptions as List<CourseResponse> ?? new List<CourseResponse>();
+    var scheduleItems = ViewBag.ScheduleItems as List<CourseSchedules> ?? new List<CourseSchedules>();
+    var selectedCourseId = ViewBag.SelectedCourseId is long id ? id : (long?)null;
+    var selectedCourse = courseOptions.FirstOrDefault(c => c.Id == selectedCourseId);
+    var distinctDays = scheduleItems
+        .Select(item => (item.DayOfWeek ?? string.Empty).Trim().ToLowerInvariant())
+        .Where(item => !string.IsNullOrWhiteSpace(item))
+        .Distinct()
+        .Count();
+    var latestUpdatedAt = scheduleItems
+        .Select(item => item.UpdatedAt ?? item.CreatedAt)
+        .Where(item => item.HasValue)
+        .OrderByDescending(item => item)
+        .FirstOrDefault();
+
+    string GetDayLabel(string? dayOfWeek)
+    {
+        return (dayOfWeek ?? string.Empty).Trim().ToLowerInvariant() switch
+        {
+            "monday" or "thứ 2" or "thu 2" => "Thứ 2",
+            "tuesday" or "thứ 3" or "thu 3" => "Thứ 3",
+            "wednesday" or "thứ 4" or "thu 4" => "Thứ 4",
+            "thursday" or "thứ 5" or "thu 5" => "Thứ 5",
+            "friday" or "thứ 6" or "thu 6" => "Thứ 6",
+            "saturday" or "thứ 7" or "thu 7" => "Thứ 7",
+            "sunday" or "chủ nhật" or "chu nhat" => "Chủ nhật",
+            _ => string.IsNullOrWhiteSpace(dayOfWeek) ? "Chưa cập nhật" : dayOfWeek
+        };
+    }
+}
+
+<div class="mx-auto max-w-7xl space-y-5">
+    <section class="flex flex-col gap-3 rounded-3xl border border-slate-200/70 bg-white px-5 py-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+        <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">Admin</span>
+                <span>/</span>
+                <span class="text-brand-600">Lịch học</span>
+            </div>
+
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900">Quản lý lịch học</h1>
+                <p class="mt-1 max-w-3xl text-sm leading-6 text-slate-500">
+                    Chọn khóa học để xem và quản lý các lịch học cố định đã tạo.
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <button type="button" id="createScheduleButton"
+                    class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-md shadow-brand-500/20 transition hover:from-brand-700 hover:to-indigo-700"
+                    @(selectedCourse == null ? "disabled" : "")>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                Tạo lịch học
+            </button>
+        </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm">
+        <form method="get" asp-area="Admin" asp-controller="Schedule" asp-action="Index" class="flex flex-col gap-3 md:flex-row md:items-end">
+            <label class="block">
+                <span class="mb-1.5 block text-xs font-medium text-slate-700">Khóa học</span>
+                <select name="courseId"
+                        onchange="this.form.submit()"
+                        class="w-full min-w-[320px] cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+                    @if (courseOptions.Any())
+                    {
+                        @foreach (var item in courseOptions)
+                        {
+                            <option value="@item.Id" selected="@(selectedCourse?.Id == item.Id)">@item.CourseName (@item.CourseCode)</option>
+                        }
+                    }
+                    else
+                    {
+                        <option value="">Chưa có khóa học</option>
+                    }
+                </select>
+            </label>
+
+            <button type="submit"
+                    class="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 text-[13px] font-semibold text-brand-700 transition hover:border-brand-300 hover:bg-brand-100">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35" />
+                    <circle cx="11" cy="11" r="6" />
+                </svg>
+                Xem lịch
+            </button>
+        </form>
+    </section>
+
+    <section class="grid grid-cols-2 gap-3 lg:grid-cols-5">
+        @if (selectedCourse != null)
+        {
+            <article class="col-span-2 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm lg:col-span-1">
+                <p class="text-xs font-medium text-slate-500">Khóa học đang chọn</p>
+                <h3 class="mt-2 text-lg font-bold text-slate-900">@selectedCourse.CourseName</h3>
+                <p class="mt-1 text-[11px] text-slate-500">
+                    Mã: @selectedCourse.CourseCode • @(string.IsNullOrWhiteSpace(selectedCourse.Level) ? "Chưa cập nhật trình độ" : selectedCourse.Level)
+                </p>
+            </article>
+        }
+
+        <article class="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Khóa học đang xem</p>
+            <h3 class="mt-2 text-lg font-bold text-slate-900">@(selectedCourse == null ? 0 : 1)</h3>
+            <p class="mt-1 text-[11px] text-slate-500">Đang lọc theo một khóa học</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Tổng lịch học</p>
+            <h3 class="mt-2 text-lg font-bold text-slate-900">@scheduleItems.Count</h3>
+            <p class="mt-1 text-[11px] text-slate-500">Số lịch đã tạo cho khóa học này</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Số ngày có lịch</p>
+            <h3 class="mt-2 text-lg font-bold text-slate-900">@distinctDays</h3>
+            <p class="mt-1 text-[11px] text-slate-500">Ngày học cố định trong tuần</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Cập nhật gần nhất</p>
+            <h3 class="mt-2 text-lg font-bold text-slate-900">@(latestUpdatedAt.HasValue ? latestUpdatedAt.Value.ToString("dd/MM") : "--")</h3>
+            <p class="mt-1 text-[11px] text-slate-500">@(latestUpdatedAt.HasValue ? latestUpdatedAt.Value.ToString("HH:mm dd/MM/yyyy") : "Chưa có lịch học")</p>
+        </article>
+    </section>
+
+    <section class="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm">
+        <div class="border-b border-slate-100 bg-slate-50/70 px-5 py-4">
+            <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                    <h2 class="text-sm font-semibold text-slate-900">Danh sách lịch học đã tạo</h2>
+                    <p class="mt-1 text-xs text-slate-500">
+                        @if (selectedCourse != null)
+                        {
+                            <span>Lịch học cố định của khóa <span class="font-semibold text-slate-700">@selectedCourse.CourseName</span>.</span>
+                        }
+                        else
+                        {
+                            <span>Chọn khóa học để xem danh sách lịch học.</span>
+                        }
+                    </p>
+                </div>
+
+                @if (selectedCourse != null)
+                {
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[11px] font-semibold text-brand-700">
+                        <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+                        Xem | Sửa | Xóa
+                    </span>
+                }
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-[13px]">
+                <thead class="border-b border-slate-200/70 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <tr>
+                        <th class="px-5 py-3">Thứ</th>
+                        <th class="px-5 py-3">Giờ bắt đầu</th>
+                        <th class="px-5 py-3">Giờ kết thúc</th>
+                        <th class="px-5 py-3">Cập nhật</th>
+                        <th class="px-5 py-3 text-right">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-600">
+                    @if (selectedCourse == null)
+                    {
+                        <tr>
+                            <td colspan="5" class="px-5 py-12 text-center text-slate-500">
+                                Chưa có khóa học để hiển thị lịch học.
+                            </td>
+                        </tr>
+                    }
+                    else if (scheduleItems.Any())
+                    {
+                        @foreach (var item in scheduleItems)
+                        {
+                            var updatedAt = item.UpdatedAt ?? item.CreatedAt;
+                            var dayLabel = GetDayLabel(item.DayOfWeek);
+                            var summaryText = dayLabel + " • " + item.StartTime.ToString("HH:mm") + " - " + item.EndTime.ToString("HH:mm");
+
+                            <tr class="transition hover:bg-slate-50/70">
+                                <td class="px-5 py-4">
+                                    <div class="font-semibold text-slate-900">@dayLabel</div>
+                                    <div class="mt-1 text-[11px] text-slate-500">Mã lịch: #@item.Id</div>
+                                </td>
+                                <td class="px-5 py-4">@item.StartTime.ToString("HH:mm")</td>
+                                <td class="px-5 py-4">@item.EndTime.ToString("HH:mm")</td>
+                                <td class="px-5 py-4">@(updatedAt.HasValue ? updatedAt.Value.ToString("HH:mm dd/MM/yyyy") : "Chưa cập nhật")</td>
+                                <td class="px-5 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-1">
+                                        <button type="button"
+                                                class="schedule-view-trigger rounded-lg p-2 text-slate-400 transition hover:bg-sky-50 hover:text-sky-600"
+                                                title="Xem"
+                                                data-course-name="@selectedCourse.CourseName"
+                                                data-day="@dayLabel"
+                                                data-start-time="@item.StartTime.ToString("HH:mm")"
+                                                data-end-time="@item.EndTime.ToString("HH:mm")"
+                                                data-summary="@summaryText">
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                        </button>
+                                        <button type="button"
+                                                class="schedule-edit-trigger rounded-lg p-2 text-slate-400 transition hover:bg-amber-50 hover:text-amber-600"
+                                                title="Sửa"
+                                                data-id="@item.Id"
+                                                data-course-id="@item.CourseId"
+                                                data-day="@item.DayOfWeek"
+                                                data-start-time="@item.StartTime.ToString("HH:mm")"
+                                                data-end-time="@item.EndTime.ToString("HH:mm")">
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                            </svg>
+                                        </button>
+                                        <button type="button"
+                                                class="schedule-delete-trigger rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+                                                title="Xóa"
+                                                data-id="@item.Id"
+                                                data-course-id="@item.CourseId"
+                                                data-summary="@summaryText">
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="px-5 py-12">
+                                <div class="flex flex-col items-center justify-center gap-3 text-center">
+                                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-900">Khóa học này chưa có lịch học</p>
+                                        <p class="mt-1 text-xs text-slate-500">Bấm `Tạo lịch học` để thêm lịch học cố định đầu tiên cho khóa học.</p>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="scheduleEditor" class="rounded-2xl border border-slate-200/70 bg-white shadow-sm">
+        <div class="border-b border-slate-100 bg-slate-50/70 px-5 py-4">
+            <h2 id="scheduleFormTitle" class="text-sm font-semibold text-slate-900">Tạo lịch học</h2>
+            <p id="scheduleFormDescription" class="mt-1 text-xs text-slate-500">
+                @(selectedCourse != null
+                    ? "Thêm lịch học cố định mới cho khóa học đang chọn."
+                    : "Chọn khóa học trước khi tạo lịch học.")
+            </p>
+        </div>
+
+        @if (selectedCourse != null)
+        {
+            <form method="post" asp-area="Admin" asp-controller="Schedule" asp-action="SaveCourseSchedule" class="grid gap-4 p-5 lg:grid-cols-[280px_minmax(0,1fr)]" id="scheduleForm">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="scheduleId" id="scheduleId" />
+                <input type="hidden" name="CourseId" id="courseId" value="@selectedCourse.Id" />
+
+                <div class="rounded-xl bg-slate-50 p-3.5">
+                    <p class="text-xs font-medium text-slate-500">Khóa học</p>
+                    <p class="mt-1 text-sm font-semibold text-slate-900">@selectedCourse.CourseName</p>
+                    <p class="mt-1 text-[11px] text-slate-500">Mã: @selectedCourse.CourseCode</p>
+                </div>
+
+                <div class="space-y-4">
+                    <label class="block">
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Thứ học</span>
+                        <select name="DayOfWeek" id="dayOfWeek"
+                                class="w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+                            <option value="Monday">Thứ 2</option>
+                            <option value="Tuesday">Thứ 3</option>
+                            <option value="Wednesday">Thứ 4</option>
+                            <option value="Thursday">Thứ 5</option>
+                            <option value="Friday">Thứ 6</option>
+                            <option value="Saturday">Thứ 7</option>
+                            <option value="Sunday">Chủ nhật</option>
+                        </select>
+                    </label>
+
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        <label class="block">
+                            <span class="mb-1.5 block text-xs font-medium text-slate-700">Giờ bắt đầu</span>
+                            <input type="time" name="StartTime" id="startTime" value="18:00"
+                                   class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10" />
+                        </label>
+
+                        <label class="block">
+                            <span class="mb-1.5 block text-xs font-medium text-slate-700">Giờ kết thúc</span>
+                            <input type="time" name="EndTime" id="endTime" value="20:00"
+                                   class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10" />
+                        </label>
+                    </div>
+
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        <div class="rounded-xl bg-slate-50 p-3.5">
+                            <p class="text-xs font-medium text-slate-500">Số lịch hiện có</p>
+                            <p class="mt-1 text-lg font-semibold text-slate-900">@scheduleItems.Count</p>
+                        </div>
+                        <div class="rounded-xl bg-slate-50 p-3.5">
+                            <p class="text-xs font-medium text-slate-500">Tình trạng</p>
+                            <p id="scheduleFormMode" class="mt-1 text-lg font-semibold text-brand-700">Tạo mới</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-end gap-2">
+                        <button type="button" id="resetScheduleForm"
+                                class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">
+                            Làm mới
+                        </button>
+                        <button type="submit"
+                                class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800">
+                            Lưu lịch học
+                        </button>
+                    </div>
+                </div>
+            </form>
+        }
+        else
+        {
+            <div class="p-5 text-sm text-slate-500">
+                Chưa có khóa học để tạo lịch học.
+            </div>
+        }
+    </section>
+</div>
+
+<div id="scheduleViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl">
+        <div class="space-y-3">
+            <div>
+                <h3 class="text-lg font-semibold text-slate-950">Chi tiết lịch học</h3>
+                <p id="scheduleViewCourseName" class="mt-1 text-sm text-slate-500"></p>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-3">
+                <div class="rounded-xl bg-slate-50 p-3.5">
+                    <p class="text-xs font-medium text-slate-500">Thứ</p>
+                    <p id="scheduleViewDay" class="mt-1 text-sm font-semibold text-slate-900"></p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-3.5">
+                    <p class="text-xs font-medium text-slate-500">Bắt đầu</p>
+                    <p id="scheduleViewStart" class="mt-1 text-sm font-semibold text-slate-900"></p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-3.5">
+                    <p class="text-xs font-medium text-slate-500">Kết thúc</p>
+                    <p id="scheduleViewEnd" class="mt-1 text-sm font-semibold text-slate-900"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 flex justify-end gap-2">
+            <button type="button" id="closeScheduleViewModal"
+                    class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">
+                Đóng
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="deleteScheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl">
+        <div class="flex items-start gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v3M4 7h16" />
+                </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+                <h3 class="text-lg font-semibold text-slate-950">Xóa lịch học</h3>
+                <p id="deleteScheduleMessage" class="mt-1 text-sm leading-6 text-slate-500">
+                    Hành động này không thể hoàn tác.
+                </p>
+            </div>
+        </div>
+
+        <form method="post" asp-area="Admin" asp-controller="Schedule" asp-action="DeleteCourseSchedule" class="mt-5 flex justify-end gap-2">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" id="deleteScheduleId" />
+            <input type="hidden" name="courseId" id="deleteCourseId" />
+
+            <button type="button" id="cancelDeleteSchedule"
+                    class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">
+                Hủy
+            </button>
+            <button type="submit"
+                    class="inline-flex items-center justify-center rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700">
+                Xóa lịch học
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const createButton = document.getElementById('createScheduleButton');
+        const resetButton = document.getElementById('resetScheduleForm');
+        const form = document.getElementById('scheduleForm');
+        const editor = document.getElementById('scheduleEditor');
+        const formTitle = document.getElementById('scheduleFormTitle');
+        const formDescription = document.getElementById('scheduleFormDescription');
+        const formMode = document.getElementById('scheduleFormMode');
+        const scheduleIdInput = document.getElementById('scheduleId');
+        const dayOfWeekInput = document.getElementById('dayOfWeek');
+        const startTimeInput = document.getElementById('startTime');
+        const endTimeInput = document.getElementById('endTime');
+        const selectedCourseName = '@(selectedCourse?.CourseName ?? string.Empty)';
+
+        function scrollToEditor() {
+            if (editor) {
+                editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function resetForm() {
+            if (!form) {
+                return;
+            }
+
+            scheduleIdInput.value = '';
+            dayOfWeekInput.value = 'Monday';
+            startTimeInput.value = '18:00';
+            endTimeInput.value = '20:00';
+
+            if (formTitle) {
+                formTitle.textContent = 'Tạo lịch học';
+            }
+
+            if (formDescription) {
+                formDescription.textContent = selectedCourseName
+                    ? 'Thêm lịch học cố định mới cho khóa học đang chọn.'
+                    : 'Chọn khóa học trước khi tạo lịch học.';
+            }
+
+            if (formMode) {
+                formMode.textContent = 'Tạo mới';
+            }
+        }
+
+        if (createButton) {
+            createButton.addEventListener('click', function () {
+                resetForm();
+                scrollToEditor();
+            });
+        }
+
+        if (resetButton) {
+            resetButton.addEventListener('click', function () {
+                resetForm();
+            });
+        }
+
+        document.querySelectorAll('.schedule-edit-trigger').forEach(function (button) {
+            button.addEventListener('click', function () {
+                if (!form) {
+                    return;
+                }
+
+                scheduleIdInput.value = button.getAttribute('data-id') || '';
+                dayOfWeekInput.value = button.getAttribute('data-day') || 'Monday';
+                startTimeInput.value = button.getAttribute('data-start-time') || '18:00';
+                endTimeInput.value = button.getAttribute('data-end-time') || '20:00';
+
+                if (formTitle) {
+                    formTitle.textContent = 'Chỉnh sửa lịch học';
+                }
+
+                if (formDescription) {
+                    formDescription.textContent = 'Cập nhật thông tin lịch học đã tạo cho khóa học đang chọn.';
+                }
+
+                if (formMode) {
+                    formMode.textContent = 'Chỉnh sửa';
+                }
+
+                scrollToEditor();
+            });
+        });
+
+        const viewModal = document.getElementById('scheduleViewModal');
+        const viewCourseName = document.getElementById('scheduleViewCourseName');
+        const viewDay = document.getElementById('scheduleViewDay');
+        const viewStart = document.getElementById('scheduleViewStart');
+        const viewEnd = document.getElementById('scheduleViewEnd');
+        const closeViewModalButton = document.getElementById('closeScheduleViewModal');
+
+        function closeViewModal() {
+            if (!viewModal) {
+                return;
+            }
+
+            viewModal.classList.add('hidden');
+            viewModal.classList.remove('flex');
+        }
+
+        document.querySelectorAll('.schedule-view-trigger').forEach(function (button) {
+            button.addEventListener('click', function () {
+                if (!viewModal) {
+                    return;
+                }
+
+                viewCourseName.textContent = button.getAttribute('data-course-name') || '';
+                viewDay.textContent = button.getAttribute('data-day') || '';
+                viewStart.textContent = button.getAttribute('data-start-time') || '';
+                viewEnd.textContent = button.getAttribute('data-end-time') || '';
+
+                viewModal.classList.remove('hidden');
+                viewModal.classList.add('flex');
+            });
+        });
+
+        if (closeViewModalButton) {
+            closeViewModalButton.addEventListener('click', closeViewModal);
+        }
+
+        if (viewModal) {
+            viewModal.addEventListener('click', function (event) {
+                if (event.target === viewModal || event.target === viewModal.firstElementChild) {
+                    closeViewModal();
+                }
+            });
+        }
+
+        const deleteModal = document.getElementById('deleteScheduleModal');
+        const deleteMessage = document.getElementById('deleteScheduleMessage');
+        const deleteScheduleIdInput = document.getElementById('deleteScheduleId');
+        const deleteCourseIdInput = document.getElementById('deleteCourseId');
+        const cancelDeleteButton = document.getElementById('cancelDeleteSchedule');
+
+        function closeDeleteModal() {
+            if (!deleteModal) {
+                return;
+            }
+
+            deleteModal.classList.add('hidden');
+            deleteModal.classList.remove('flex');
+        }
+
+        document.querySelectorAll('.schedule-delete-trigger').forEach(function (button) {
+            button.addEventListener('click', function () {
+                if (!deleteModal) {
+                    return;
+                }
+
+                const summary = button.getAttribute('data-summary') || 'lịch học này';
+                deleteScheduleIdInput.value = button.getAttribute('data-id') || '';
+                deleteCourseIdInput.value = button.getAttribute('data-course-id') || '';
+                deleteMessage.textContent = 'Bạn có chắc muốn xóa ' + summary + '? Hành động này không thể hoàn tác.';
+
+                deleteModal.classList.remove('hidden');
+                deleteModal.classList.add('flex');
+            });
+        });
+
+        if (cancelDeleteButton) {
+            cancelDeleteButton.addEventListener('click', closeDeleteModal);
+        }
+
+        if (deleteModal) {
+            deleteModal.addEventListener('click', function (event) {
+                if (event.target === deleteModal || event.target === deleteModal.firstElementChild) {
+                    closeDeleteModal();
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeViewModal();
+                closeDeleteModal();
+            }
+        });
+    })();
+</script>

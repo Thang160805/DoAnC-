@@ -1,0 +1,116 @@
+@using TTTA.Areas.Admin.Models.Class
+@{
+    ViewData["Title"] = "Lớp học";
+    ViewData["NavId"] = "classes";
+}
+@model List<CourseViewModel>
+<div class="mx-auto max-w-7xl space-y-5">
+    <section
+        class="flex flex-col gap-3 rounded-2xl border border-slate-200/60 bg-white/60 p-4 shadow-sm backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                <span class="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600">Admin</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span class="text-brand-600">Lớp học</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span class="text-slate-900">Tạo lớp học</span>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight text-slate-900">Tạo lớp học mới</h1>
+            <p class="max-w-2xl text-xs text-slate-500">
+                Nhập đầy đủ thông tin của lớp theo cấu trúc dữ liệu quản lý lớp học, với toàn bộ giao diện hiển thị bằng
+                tiếng Việt.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <a asp-area="Admin" asp-controller="Class" asp-action="Index"
+                   class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"
+                     aria-hidden="true">
+                    <path d="m12 19-7-7 7-7" />
+                    <path d="M19 12H5" />
+                </svg>
+                Quay lại danh sách lớp
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <article class="overflow-hidden rounded-xl border border-slate-200/60 bg-white shadow-sm">
+            <div class="border-b border-slate-100 bg-slate-50/60 px-4 py-3">
+                <h2 class="text-sm font-semibold text-slate-900">Thông tin lớp học</h2>
+                <p class="mt-1 text-xs text-slate-500">Các trường bên dưới tương ứng với bảng dữ liệu `Classes` mới của
+                    bạn.</p>
+                </div>
+
+                <form asp-area="Admin" asp-controller="Class" asp-action="CreateClass" method="post"
+                      class="grid gap-4 p-4 md:grid-cols-2">
+                    @Html.AntiForgeryToken()
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div asp-validation-summary="ModelOnly"
+                             class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"></div>
+                    }
+                    <label class="md:col-span-2">
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Khóa học</span>
+                        <select name="CourseId"
+                                class="w-full cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20" required>
+                            @foreach (var item in Model)
+                            {
+                                <option value="@item.Id">@item.CourseName</option>
+                            }
+                        </select>
+                    </label>
+
+                    <label class="md:col-span-2">
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Tên lớp học</span>
+                        <input name="ClassName"
+                        class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                        required />
+                    </label>
+
+                    <label>
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Sĩ số tối đa</span>
+                        <input name="MaxStudents"
+                        class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                        type="number" required min="1" />
+                    </label>
+
+                    <label>
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Ngày bắt đầu</span>
+                        <input name="StartDate"
+                        class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                        type="date" />
+                    </label>
+
+
+                    <label class="md:col-span-2">
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Mô tả</span>
+                        <textarea name="Description"
+                        class="min-h-[110px] w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                        placeholder="Mô tả ngắn về lớp học hoặc ghi chú thêm nếu cần."></textarea>
+                    </label>
+
+                    <div class="md:col-span-2 flex flex-wrap justify-end gap-2 pt-1">
+                        <a asp-area="Admin" asp-controller="Class" asp-action="Index"
+                               class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50">
+                            Hủy
+                        </a>
+                        <button type="submit"
+                                class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-brand-600 to-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-md shadow-brand-500/20 transition-all hover:from-brand-700 hover:to-indigo-700"
+                                data-toast-message="Tạo lớp học mới thành công">
+                            Tạo lớp học
+                        </button>
+                    </div>
+                </form>
+            </article>
+        </section>
+    </div>

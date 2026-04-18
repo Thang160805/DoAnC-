@@ -1,0 +1,216 @@
+@{
+    ViewData["Title"] = "Điểm danh";
+    ViewData["NavId"] = "attendance";
+
+    var metrics = new[]
+    {
+        new { Label = "Tổng số lớp hôm nay", Value = "24", Note = "Trên 3 ca học và 8 phòng", NoteClass = "text-slate-500" },
+        new { Label = "Danh sách đã nộp", Value = "17", Note = "Hoàn thành 71%", NoteClass = "text-emerald-600" },
+        new { Label = "Chờ nộp", Value = "5", Note = "Cần nhắc trong giờ này", NoteClass = "text-amber-600" },
+        new { Label = "Nộp trễ", Value = "2", Note = "1 lớp quá hạn nộp", NoteClass = "text-red-600" }
+    };
+
+    var teacherRows = new[]
+    {
+        new { Name = "Emily Reed", Role = "Giáo viên IELTS cao cấp", Class = "IELTS Foundation 2", Info = "Phòng A-02 • 17:30 - 19:00", Time = "17:28", Status = "Đã nộp", StatusClass = "bg-emerald-50 text-emerald-600 border-emerald-100", Initials = "ER", AvatarClass = "bg-slate-100 text-slate-700" },
+        new { Name = "Sophia Turner", Role = "Giáo viên chương trình thiếu nhi", Class = "Kids Starter 3", Info = "Phòng C-01 • 18:00 - 19:30", Time = "Chưa điểm danh", Status = "Chờ nộp", StatusClass = "bg-amber-50 text-amber-600 border-amber-100", Initials = "ST", AvatarClass = "bg-amber-50 text-amber-600" },
+        new { Name = "Marcus Chen", Role = "Huấn luyện viên giao tiếp", Class = "Business English B2", Info = "Phòng B-04 • 16:30 - 18:00", Time = "18:22", Status = "Nộp trễ", StatusClass = "bg-red-50 text-red-600 border-red-100", Initials = "MC", AvatarClass = "bg-red-50 text-red-600" },
+        new { Name = "Daniel Brooks", Role = "Giáo viên Teen Speaking", Class = "Teen Speaking B1", Info = "Phòng B-03 • 18:15 - 19:45", Time = "18:41", Status = "Đã nộp", StatusClass = "bg-emerald-50 text-emerald-600 border-emerald-100", Initials = "DB", AvatarClass = "bg-sky-50 text-sky-600" }
+    };
+
+    var submittedRows = new[]
+    {
+        new { Class = "Teen Speaking B1", Room = "Phòng B-03", Teacher = "Daniel Brooks", Time = "18:41", Summary = "19 có mặt, 1 vắng", Status = "Đã nộp", StatusClass = "bg-emerald-50 text-emerald-600 border-emerald-100" },
+        new { Class = "IELTS Foundation 2", Room = "Phòng A-02", Teacher = "Emily Reed", Time = "17:28", Summary = "18 có mặt, 0 vắng", Status = "Chờ duyệt", StatusClass = "bg-amber-50 text-amber-600 border-amber-100" },
+        new { Class = "Business English B2", Room = "Phòng B-04", Teacher = "Marcus Chen", Time = "18:22", Summary = "14 có mặt, 2 vắng", Status = "Đã nộp", StatusClass = "bg-emerald-50 text-emerald-600 border-emerald-100" }
+    };
+}
+
+<div class="max-w-7xl mx-auto space-y-5">
+
+    <section class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-white/60 backdrop-blur-md border border-slate-200/60 rounded-2xl p-4 shadow-sm">
+        <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Admin</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><path d="m9 18 6-6-6-6" /></svg>
+                <span class="text-brand-600">Điểm danh</span>
+            </div>
+            <h1 class="text-xl font-bold text-slate-900 tracking-tight">Quản lý điểm danh</h1>
+            <p class="text-xs text-slate-500 max-w-xl">
+                Theo dõi danh sách giáo viên đã nộp, kiểm tra trạng thái điểm danh và nhắc các lớp chưa nộp.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <button class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 text-slate-700 rounded-lg shadow-sm hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-200" data-toast-message="Đã chuẩn bị danh sách nhắc nhở">
+                Gửi nhắc nhở
+            </button>
+            <a href="teacher-attendance-stats.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-gradient-to-r from-brand-600 to-indigo-600 text-white rounded-lg shadow-md shadow-brand-500/20 hover:from-brand-700 hover:to-indigo-700 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-1">
+                Mở báo cáo đầy đủ
+            </a>
+        </div>
+    </section>
+
+    <section class="grid gap-3 grid-cols-2 lg:grid-cols-4">
+        @foreach (var item in metrics)
+        {
+            <article class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
+                <p class="text-xs font-medium text-slate-500">@item.Label</p>
+                <h3 class="mt-2 text-2xl font-bold text-slate-900">@item.Value</h3>
+                <p class="mt-1 text-[11px] font-medium @item.NoteClass">@item.Note</p>
+            </article>
+        }
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200/60 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
+            <div class="flex items-center gap-2 max-w-xl w-full">
+                <div class="relative w-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         class="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400">
+                        <path d="m21 21-4.34-4.34" />
+                        <circle cx="11" cy="11" r="8" />
+                    </svg>
+                    <input class="w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-1.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                           placeholder="Tìm giáo viên hoặc lớp học..." />
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <input class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                       type="date" value="2026-04-06" />
+                <select class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer">
+                    <option>Tất cả giáo viên</option>
+                    <option>Emily Reed</option>
+                    <option>Daniel Brooks</option>
+                    <option>Sophia Turner</option>
+                </select>
+                <select class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer">
+                    <option>Tất cả trạng thái</option>
+                    <option>Đã nộp</option>
+                    <option>Chờ nộp</option>
+                    <option>Nộp trễ</option>
+                </select>
+                <button class="rounded-lg bg-slate-900 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-slate-800" data-toast-message="Đã áp dụng bộ lọc điểm danh">
+                    Lọc
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200/60 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
+            <div>
+                <h2 class="text-sm font-semibold text-slate-900">Trạng thái điểm danh của giáo viên</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Xem ai đã nộp hôm nay và nhắc các danh sách điểm danh đang chờ hoặc nộp trễ.</p>
+            </div>
+            <button class="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50">
+                Gửi nhắc nhở
+            </button>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-[13px]">
+                <thead class="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider font-semibold border-b border-slate-200/60">
+                    <tr>
+                        <th class="px-4 py-3">Giáo viên</th>
+                        <th class="px-4 py-3 hidden md:table-cell">Lớp phụ trách</th>
+                        <th class="px-4 py-3 hidden lg:table-cell">Thời gian điểm danh</th>
+                        <th class="px-4 py-3">Trạng thái</th>
+                        <th class="px-4 py-3 text-right">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-600">
+                    @foreach (var item in teacherRows)
+                    {
+                        <tr class="hover:bg-slate-50/50 transition-colors group">
+                            <td class="px-4 py-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 rounded-full @item.AvatarClass flex items-center justify-center font-bold text-xs border border-slate-200/60">
+                                        @item.Initials
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-slate-900 group-hover:text-brand-600 transition-colors">@item.Name</div>
+                                        <div class="text-[11px] text-slate-500">@item.Role</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-4 py-3 hidden md:table-cell">
+                                <div class="font-medium text-slate-900">@item.Class</div>
+                                <div class="text-[11px] text-slate-500">@item.Info</div>
+                            </td>
+                            <td class="px-4 py-3 hidden lg:table-cell">@item.Time</td>
+                            <td class="px-4 py-3">
+                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold border @item.StatusClass">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-right">
+                                <div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button class="p-1.5 text-slate-400 hover:text-brand-600 hover:bg-brand-50 rounded-md transition-colors" title="Xem">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200/60 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
+            <div>
+                <h2 class="text-sm font-semibold text-slate-900">Các lớp đã nộp hôm nay</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Các lớp đã nộp điểm danh và sẵn sàng để rà soát.</p>
+            </div>
+            <button class="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50" data-toast-message="Đã làm mới danh sách đã nộp">
+                Làm mới danh sách đã nộp
+            </button>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-[13px]">
+                <thead class="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider font-semibold border-b border-slate-200/60">
+                    <tr>
+                        <th class="px-4 py-3">Lớp học</th>
+                        <th class="px-4 py-3 hidden md:table-cell">Giáo viên</th>
+                        <th class="px-4 py-3 hidden lg:table-cell">Thời gian nộp</th>
+                        <th class="px-4 py-3 hidden xl:table-cell">Tóm tắt</th>
+                        <th class="px-4 py-3">Trạng thái</th>
+                        <th class="px-4 py-3 text-right">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-600">
+                    @foreach (var item in submittedRows)
+                    {
+                        <tr class="hover:bg-slate-50/50 transition-colors group">
+                            <td class="px-4 py-3">
+                                <div class="font-semibold text-slate-900 group-hover:text-brand-600 transition-colors">@item.Class</div>
+                                <div class="text-[11px] text-slate-500">@item.Room</div>
+                            </td>
+                            <td class="px-4 py-3 hidden md:table-cell">@item.Teacher</td>
+                            <td class="px-4 py-3 hidden lg:table-cell">@item.Time</td>
+                            <td class="px-4 py-3 hidden xl:table-cell">@item.Summary</td>
+                            <td class="px-4 py-3">
+                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold border @item.StatusClass">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-right">
+                                <a href="class-attendance-review.html" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50">
+                                    Xem duyệt
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>

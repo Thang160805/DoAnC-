@@ -1,0 +1,315 @@
+@{
+    ViewData["Title"] = "Điểm danh";
+    ViewData["NavId"] = "attendance";
+    var isAttendanceSaved = false;
+}
+
+<div class="mx-auto max-w-7xl space-y-5">
+    <section class="space-y-5">
+        <div class="flex flex-col gap-3 rounded-2xl border border-slate-200/60 bg-white/60 p-4 shadow-sm backdrop-blur-md sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-primary-700">Quản lý điểm danh</p>
+                <h1 class="mt-2 text-xl font-bold tracking-tight text-slate-950">Điểm danh lớp học</h1>
+                <p class="mt-2 max-w-2xl text-xs leading-6 text-slate-600">
+                    Giao diện gọn để giáo viên chọn lớp, chọn buổi và cập nhật trạng thái học sinh nhanh trong một màn hình.
+                </p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600 shadow-sm">
+                Hôm nay: <span class="font-semibold text-slate-900">Thứ Hai, 12/04/2026</span>
+            </div>
+        </div>
+
+        <div class="grid gap-5 xl:grid-cols-[220px_minmax(0,1fr)]">
+            <div class="space-y-4">
+                <section class="rounded-xl bg-slate-50 p-4 shadow-sm">
+                    <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-500">Lớp học & buổi học</p>
+
+                    <div class="mt-4">
+                        <label class="text-[13px] font-semibold text-slate-800">Chọn lớp</label>
+                        <div class="mt-2 flex items-center justify-between rounded-lg bg-slate-200/90 px-3 py-2.5 text-[13px] font-medium text-slate-900">
+                            <span>Communication 401</span>
+                            <svg viewBox="0 0 20 20" class="h-4 w-4 text-slate-500" fill="currentColor">
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.148l3.71-2.918a.75.75 0 1 1 .928 1.178l-4.17 3.28a.75.75 0 0 1-.928 0l-4.17-3.28a.75.75 0 0 1-.14-1.198Z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="text-[13px] font-semibold text-slate-800">Buổi học / Ngày</label>
+                        <div class="mt-2 flex items-center justify-between rounded-lg bg-slate-200/90 px-3 py-2.5 text-[13px] font-medium text-slate-900">
+                            <span>27/10/2023</span>
+                            <svg viewBox="0 0 24 24" class="h-4 w-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect>
+                                <path d="M8 3v4"></path>
+                                <path d="M16 3v4"></path>
+                                <path d="M3.5 9.5h17"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 rounded-xl bg-white px-3 py-3 shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">Tổng số</p>
+                                <p class="mt-2 text-[30px] font-bold leading-none text-primary-700">20</p>
+                            </div>
+                            <div>
+                                <p class="text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">Hiện diện</p>
+                                <p class="mt-2 text-[30px] font-bold leading-none text-emerald-600">12</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="space-y-5">
+                <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                    <div class="flex flex-col gap-3 border-b border-slate-200 px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
+                        <div>
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-700">Danh sách học sinh</p>
+                            <h2 class="mt-1 text-xl font-bold tracking-tight text-slate-950">Communication 401</h2>
+                            <p class="mt-1 text-xs text-slate-500">Ca 14:30 - 16:00 • Phòng A2</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="flex items-center gap-1 rounded-xl bg-slate-50 p-1 text-xs">
+                                <button class="rounded-lg bg-white px-3 py-1.5 font-medium text-slate-900 shadow-sm">Buổi 1</button>
+                                <button class="rounded-lg px-3 py-1.5 font-medium text-slate-500">Buổi 2</button>
+                                <button class="rounded-lg px-3 py-1.5 font-medium text-slate-500">Buổi 3</button>
+                            </div>
+                            <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50">
+                                Xuất danh sách
+                            </button>
+                        </div>
+                    </div>
+
+                    @if (isAttendanceSaved)
+                    {
+                        <div class="border-b border-emerald-100 bg-emerald-50/70 px-4 py-3">
+                            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                                <div class="flex items-start gap-2">
+                                    <div class="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3 w-3">
+                                            <path d="m5 12 5 5L20 7" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold text-emerald-800">Điểm danh đã được lưu</p>
+                                        <p class="text-[11px] text-emerald-700">Cập nhật gần nhất lúc 15:42, 12/04/2026. Nếu có học sinh đến muộn, đổi lại trạng thái rồi bấm cập nhật ở cuối bảng.</p>
+                                    </div>
+                                </div>
+                                <span class="inline-flex items-center rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                                    Đã lưu tạm thời
+                                </span>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="max-h-[430px] overflow-y-auto">
+                        <div class="sticky top-0 z-10 border-b border-slate-200 bg-white px-4 py-3 shadow-sm">
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 text-xs">
+                                <div class="font-semibold text-slate-500">STT</div>
+                                <div class="font-semibold text-slate-500">Tên học sinh</div>
+                                <div class="grid grid-cols-3 gap-2 text-center font-semibold text-slate-600">
+                                    <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1.5 text-emerald-700">Có mặt</span>
+                                    <span class="rounded-full border border-rose-200 bg-rose-50 px-2 py-1.5 text-rose-700">Vắng</span>
+                                    <span class="rounded-full border border-amber-200 bg-amber-50 px-2 py-1.5 text-amber-700">Muộn</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="divide-y divide-slate-100">
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">01</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-100 text-[11px] font-semibold text-indigo-700">NT</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Nguyễn Thành Trung</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS001</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-01" class="h-4 w-4 accent-emerald-600" checked /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-01" class="h-4 w-4 accent-rose-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-01" class="h-4 w-4 accent-amber-500" /></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">02</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-orange-100 text-[11px] font-semibold text-orange-700">LH</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Lê Thị Thu Hà</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS002</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-02" class="h-4 w-4 accent-emerald-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-02" class="h-4 w-4 accent-rose-600" checked /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-02" class="h-4 w-4 accent-amber-500" /></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">03</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-[11px] font-semibold text-blue-700">PD</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Phạm Minh Đức</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS003</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-03" class="h-4 w-4 accent-emerald-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-03" class="h-4 w-4 accent-rose-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-03" class="h-4 w-4 accent-amber-500" checked /></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">04</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-violet-100 text-[11px] font-semibold text-violet-700">TM</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Trần Diệu Minh</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS004</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-04" class="h-4 w-4 accent-emerald-600" checked /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-04" class="h-4 w-4 accent-rose-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-04" class="h-4 w-4 accent-amber-500" /></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">05</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-pink-100 text-[11px] font-semibold text-pink-700">HK</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Hoàng Anh Khoa</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS005</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-05" class="h-4 w-4 accent-emerald-600" checked /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-05" class="h-4 w-4 accent-rose-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-05" class="h-4 w-4 accent-amber-500" /></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">06</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-cyan-100 text-[11px] font-semibold text-cyan-700">MA</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Mai An Nhiên</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS006</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-06" class="h-4 w-4 accent-emerald-600" checked /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-06" class="h-4 w-4 accent-rose-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-06" class="h-4 w-4 accent-amber-500" /></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">07</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-lime-100 text-[11px] font-semibold text-lime-700">PB</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Phạm Bảo Long</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS007</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-07" class="h-4 w-4 accent-emerald-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-07" class="h-4 w-4 accent-rose-600" checked /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-07" class="h-4 w-4 accent-amber-500" /></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">08</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-[11px] font-semibold text-sky-700">QT</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Quách Thiên Nam</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS008</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-08" class="h-4 w-4 accent-emerald-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-08" class="h-4 w-4 accent-rose-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-08" class="h-4 w-4 accent-amber-500" checked /></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">09</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-fuchsia-100 text-[11px] font-semibold text-fuchsia-700">TL</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Trần Linh Chi</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS009</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-09" class="h-4 w-4 accent-emerald-600" checked /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-09" class="h-4 w-4 accent-rose-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-09" class="h-4 w-4 accent-amber-500" /></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-[56px_minmax(180px,1fr)_210px] items-center gap-3 px-4 py-3">
+                                <div class="text-xs font-medium text-slate-400">10</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-100 text-[11px] font-semibold text-teal-700">KH</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-900">Kiều Hạ Vy</p>
+                                        <p class="text-[11px] text-slate-500">Mã HS: HS010</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="flex justify-center"><input type="radio" name="student-10" class="h-4 w-4 accent-emerald-600" checked /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-10" class="h-4 w-4 accent-rose-600" /></label>
+                                    <label class="flex justify-center"><input type="radio" name="student-10" class="h-4 w-4 accent-amber-500" /></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3 border-t border-slate-200 bg-slate-50/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                        @if (isAttendanceSaved)
+                        {
+                            <p class="text-[11px] text-slate-500">
+                                Sau khi có thay đổi như học sinh đến muộn, cập nhật lại trạng thái tương ứng rồi lưu lần nữa.
+                            </p>
+                            <div class="flex items-center justify-end gap-2">
+                                <button class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50">
+                                    Hoàn tác thay đổi
+                                </button>
+                                <button class="rounded-xl bg-primary-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-primary-700">
+                                    Cập nhật điểm danh
+                                </button>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-[11px] text-slate-500">
+                                Chọn trạng thái cho học sinh rồi bấm lưu để ghi nhận điểm danh của buổi học này.
+                            </p>
+                            <div class="flex items-center justify-end">
+                                <button class="rounded-xl bg-primary-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-primary-700">
+                                    Lưu điểm danh
+                                </button>
+                            </div>
+                        }
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+</div>

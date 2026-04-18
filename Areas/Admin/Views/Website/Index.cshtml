@@ -1,0 +1,236 @@
+@{
+    ViewData["Title"] = "Trang web";
+    ViewData["NavId"] = "website";
+
+    var overviewCards = new[]
+    {
+        new { Title = "Đã xuất bản", Value = "18", Desc = "Đang hiển thị trên website", Tone = "bg-slate-900 text-white", Subtle = "text-slate-300" },
+        new { Title = "Bản nháp", Value = "6", Desc = "Đang chờ duyệt", Tone = "bg-amber-50 text-amber-700", Subtle = "text-amber-600" },
+        new { Title = "Thông báo", Value = "4", Desc = "Thông báo của trung tâm", Tone = "bg-white text-slate-900", Subtle = "text-slate-500" },
+        new { Title = "Hỗ trợ", Value = "9", Desc = "Cần phản hồi hôm nay", Tone = "bg-rose-50 text-rose-700", Subtle = "text-rose-600" }
+    };
+
+    var posts = new[]
+    {
+        new { Title = "Mở đăng ký chương trình hè tăng cường", Meta = "Bài viết nổi bật trang chủ", Date = "03/04/2026", Status = "Đã xuất bản", Badge = "badge-published", Highlight = "border-slate-200", PreviewToast = "Đã mở xem trước", EditToast = "Đã mở trình chỉnh sửa" },
+        new { Title = "Thông báo lịch nghỉ lễ", Meta = "Banner thông báo cho học viên", Date = "01/04/2026", Status = "Bản nháp", Badge = "badge-draft", Highlight = "border-amber-200 bg-amber-50/40", PreviewToast = "Đã mở xem trước", EditToast = "Đã mở trình chỉnh sửa" },
+        new { Title = "Điểm nhấn giáo viên mới", Meta = "Bài viết sidebar trang chủ", Date = "29/03/2026", Status = "Đã xuất bản", Badge = "badge-published", Highlight = "border-slate-200", PreviewToast = "Đã mở xem trước", EditToast = "Đã mở trình chỉnh sửa" }
+    };
+
+    var tools = new[]
+    {
+        new { Title = "Thông báo trung tâm", Desc = "Quản lý banner và các cập nhật quan trọng.", BadgeText = "4 đang chạy", BadgeClass = "badge-active", Action1 = "Quản lý", Toast1 = "Đã mở trình chỉnh sửa thông báo", Action2 = "Xuất bản", Toast2 = "Đã xuất bản thông báo" },
+        new { Title = "Hàng chờ hỗ trợ", Desc = "Theo dõi yêu cầu tư vấn từ phụ huynh và khách hàng tiềm năng.", BadgeText = "9 đang mở", BadgeClass = "badge-pending", Action1 = "Mở hàng chờ", Toast1 = "Đã mở danh sách yêu cầu hỗ trợ", Action2 = "Phân công", Toast2 = "Đã bắt đầu phân công hỗ trợ" }
+    };
+
+    var actions = new[]
+    {
+        new { Title = "Thêm bài viết", Desc = "Tạo nội dung cho trang chủ hoặc blog.", Button = "Thêm", ButtonClass = "btn-secondary", Toast = "Đã tạo bản nháp bài viết mới", Confirm = false },
+        new { Title = "Sửa thông tin bài viết", Desc = "Cập nhật tiêu đề, nội dung và trạng thái xuất bản.", Button = "Sửa", ButtonClass = "btn-secondary", Toast = "Đã mở trình chỉnh sửa", Confirm = false },
+        new { Title = "Xóa bài viết", Desc = "Gỡ nội dung đã cũ khỏi website.", Button = "Xóa", ButtonClass = "btn-danger", Toast = "Đã xóa bài viết trên website", Confirm = true }
+    };
+}
+
+<div class="max-w-7xl mx-auto space-y-5">
+    <section class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-white/60 backdrop-blur-md border border-slate-200/60 rounded-2xl p-4 shadow-sm">
+        <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Admin</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span class="text-brand-600">Trang web</span>
+            </div>
+            <h1 class="text-xl font-bold text-slate-900 tracking-tight">Nội dung trang web</h1>
+            <p class="text-xs text-slate-500 max-w-xl">
+                Giao diện CMS gọn nhẹ cho bài viết, thông báo và cập nhật nội dung hằng ngày.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <button class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 text-slate-700 rounded-lg shadow-sm hover:bg-slate-50 transition-colors"
+                    data-toast-message="Đã mở xem trước">
+                Xem trước
+            </button>
+            <button class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-gradient-to-r from-brand-600 to-indigo-600 text-white rounded-lg shadow-md shadow-brand-500/20 hover:from-brand-700 hover:to-indigo-700 transition-all"
+                    data-toast-message="Đã tạo bản nháp bài viết mới">
+                Bài viết mới
+            </button>
+        </div>
+    </section>
+
+    <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        @foreach (var card in overviewCards)
+        {
+            <article class="rounded-xl border border-slate-200/60 p-4 shadow-sm @card.Tone">
+                <p class="text-xs font-medium @(card.Tone.Contains("text-white") ? "text-slate-300" : "text-slate-500")">@card.Title</p>
+                <div class="mt-2 flex items-end justify-between gap-3">
+                    <p class="text-2xl font-semibold">@card.Value</p>
+                    <p class="text-[11px] font-medium @card.Subtle">@card.Desc</p>
+                </div>
+            </article>
+        }
+    </section>
+
+    <section class="grid gap-5 xl:grid-cols-[1.2fr_0.9fr]">
+        <div class="space-y-5">
+            <article class="bg-white rounded-xl border border-slate-200/60 shadow-sm overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-slate-50/50">
+                    <div>
+                        <h2 class="text-lg font-semibold text-slate-950">Bài viết</h2>
+                        <p class="mt-1 text-xs text-slate-500">Danh sách nhanh các bài viết trên website với thao tác trực tiếp.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <select class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                            <option>Tất cả trạng thái</option>
+                            <option>Đã xuất bản</option>
+                            <option>Bản nháp</option>
+                        </select>
+                        <button class="rounded-lg bg-slate-900 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-slate-800"
+                                data-toast-message="Đã tạo bản nháp bài viết mới">
+                            Bài viết mới
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-4 space-y-3">
+                    @foreach (var post in posts)
+                    {
+                        <article class="rounded-xl border p-3 @post.Highlight">
+                            <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="truncate text-sm font-semibold text-slate-950">@post.Title</h3>
+                                        <span class="badge @post.Badge">@post.Status</span>
+                                    </div>
+                                    <p class="mt-1 text-xs text-slate-500">@post.Meta</p>
+                                </div>
+                                <p class="text-[11px] font-medium text-slate-400">@post.Date</p>
+                            </div>
+                            <div class="mt-3 flex items-center justify-between rounded-lg bg-white/80 px-3 py-2">
+                                <p class="text-xs text-slate-600">Thao tác nội dung</p>
+                                <div class="flex gap-2">
+                                    <button class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                                            data-toast-message="@post.PreviewToast">
+                                        Xem trước
+                                    </button>
+                                    <button class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                                            data-toast-message="@post.EditToast">
+                                        Sửa
+                                    </button>
+                                    <button class="inline-flex items-center rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-100"
+                                            data-confirm data-confirm-title="Xóa bài viết" data-confirm-message="Bài viết này sẽ bị xóa vĩnh viễn." data-confirm-toast="Đã xóa bài viết">
+                                        Xóa
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
+            </article>
+
+            <article class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-semibold text-slate-950">Thông báo và hỗ trợ</h2>
+                        <p class="mt-1 text-xs text-slate-500">Công cụ hằng ngày cho thông báo và yêu cầu gửi đến.</p>
+                    </div>
+                    <button class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                            data-toast-message="Đã mở trình soạn thông báo">
+                        Thông báo mới
+                    </button>
+                </div>
+
+                <div class="mt-4 grid gap-3 md:grid-cols-2">
+                    @foreach (var tool in tools)
+                    {
+                        <article class="rounded-xl border border-slate-200 bg-white p-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h3 class="text-sm font-medium text-slate-900">@tool.Title</h3>
+                                    <p class="mt-1 text-xs text-slate-500">@tool.Desc</p>
+                                </div>
+                                <span class="badge @tool.BadgeClass">@tool.BadgeText</span>
+                            </div>
+                            <div class="mt-3 flex gap-2">
+                                <button class="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                                        data-toast-message="@tool.Toast1">
+                                    @tool.Action1
+                                </button>
+                                <button class="flex-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+                                        data-toast-message="@tool.Toast2">
+                                    @tool.Action2
+                                </button>
+                            </div>
+                        </article>
+                    }
+                </div>
+            </article>
+        </div>
+
+        <div class="space-y-5">
+            <article class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-semibold text-slate-950">Trình biên tập nội dung</h2>
+                        <p class="mt-1 text-xs text-slate-500">Khu soạn thảo gọn nhẹ với luồng xuất bản trực tiếp.</p>
+                    </div>
+                    <span class="badge badge-draft">Bản nháp</span>
+                </div>
+
+                <div class="mt-4 space-y-3">
+                    <input class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                           value="Mở đăng ký chương trình hè tăng cường" />
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        <input class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                               type="date" value="2026-04-03" />
+                        <select class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                            <option>Đã xuất bản</option>
+                            <option>Bản nháp</option>
+                        </select>
+                    </div>
+                    <textarea class="min-h-[12rem] w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">Chúng tôi hiện đang nhận đăng ký cho chương trình hè tăng cường. Các lớp sẽ bắt đầu từ ngày 10 tháng 6 và bao gồm các lộ trình giao tiếp, ngữ pháp và luyện thi IELTS.</textarea>
+                    <div class="flex gap-2">
+                        <button class="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                                data-toast-message="Đã lưu bản nháp">
+                            Lưu bản nháp
+                        </button>
+                        <button class="flex-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+                                data-toast-message="Đã xuất bản bài viết thành công">
+                            Xuất bản
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="bg-white rounded-xl border border-slate-200/60 shadow-sm p-4">
+                <h2 class="text-lg font-semibold text-slate-950">Thao tác website</h2>
+                <div class="mt-4 space-y-3">
+                    @foreach (var action in actions)
+                    {
+                        <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3">
+                            <div class="pr-3">
+                                <p class="text-sm font-medium text-slate-900">@action.Title</p>
+                                <p class="text-xs text-slate-500">@action.Desc</p>
+                            </div>
+                            @if (action.Confirm)
+                            {
+                                <button class="btn @action.ButtonClass !px-3 !py-2 text-xs"
+                                        data-confirm data-confirm-title="Xóa bài viết website" data-confirm-message="Bài viết trên website này sẽ bị xóa vĩnh viễn." data-confirm-toast="@action.Toast">
+                                    @action.Button
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn @action.ButtonClass !px-3 !py-2 text-xs" data-toast-message="@action.Toast">
+                                    @action.Button
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            </article>
+        </div>
+    </section>
+</div>

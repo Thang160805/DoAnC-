@@ -1,0 +1,312 @@
+﻿@using System.Text.Json
+@using TTTA.Areas.Admin.Models.Class
+@model ClassScheduleViewModel
+
+@{
+    ViewData["Title"] = "Lớp học";
+    ViewData["NavId"] = "classes";
+
+    var selectedClass = Model.Classes.FirstOrDefault(x => x.Id == Model.SelectedClassId) ?? Model.Classes.FirstOrDefault();
+    var classDataJson = JsonSerializer.Serialize(Model.Classes, new JsonSerializerOptions
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+    });
+}
+
+<div class="mx-auto max-w-7xl space-y-5">
+    <section class="flex flex-col gap-3 rounded-2xl border border-slate-200/60 bg-white/60 p-4 shadow-sm backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+                <span class="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600">Admin</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span class="text-brand-600">Lớp học</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span class="text-slate-900">Sắp xếp lịch học</span>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight text-slate-900">Sắp xếp lịch cho lớp học</h1>
+            <p class="max-w-2xl text-xs text-slate-500">
+                Chọn lớp để xem thông tin lớp, giáo viên được phân công và tạo một lịch học phù hợp với ràng buộc hiện tại.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <a asp-area="Admin" asp-controller="Class" asp-action="Index" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true">
+                    <path d="m12 19-7-7 7-7" />
+                    <path d="M19 12H5" />
+                </svg>
+                Quay lại danh sách lớp
+            </a>
+        </div>
+    </section>
+
+    <section class="grid gap-5 xl:grid-cols-[minmax(0,1.55fr)_320px]">
+        <article class="overflow-hidden rounded-xl border border-slate-200/60 bg-white shadow-sm">
+            <div class="border-b border-slate-100 bg-slate-50/50 px-4 py-3">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-sm font-semibold text-slate-900">Thiết lập lịch cho lớp học</h2>
+                        <p class="mt-1 text-xs text-slate-500">Biểu mẫu này lưu một lịch học mỗi lần, đúng với action `ClassSchedule` hiện tại.</p>
+                    </div>
+                </div>
+            </div>
+
+            <form method="post" asp-area="Admin" asp-controller="Class" asp-action="ClassSchedule" class="grid gap-4 p-4" id="classScheduleForm">
+                @Html.AntiForgeryToken()
+
+                <div class="grid gap-3 md:grid-cols-2">
+                    <label>
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Lớp học</span>
+                        <select class="select-shell text-sm" id="classSelect" name="ClassId">
+                            @foreach (var item in Model.Classes)
+                            {
+                                <option value="@item.Id" selected="@(selectedClass?.Id == item.Id)">@item.ClassName</option>
+                            }
+                        </select>
+                    </label>
+
+                    <div>
+                        <span class="mb-1.5 block text-xs font-medium text-slate-700">Giáo viên được phân công</span>
+                        <div id="teacherDisplay" class="input-shell flex min-h-[42px] items-center text-sm text-slate-900">
+                            @if (selectedClass != null && selectedClass.Teachers.Any())
+                            {
+                                @string.Join(", ", selectedClass.Teachers)
+                            }
+                            else
+                            {
+                                <span class="text-slate-500">Chưa phân công giáo viên</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid gap-3 md:grid-cols-4" id="selectedClassInfo">
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-500">Tên lớp</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900" data-class-name>@(selectedClass?.ClassName ?? "Chưa chọn lớp")</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-500">Khóa học</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900" data-course-name>@(selectedClass?.CourseName ?? "Chưa có khóa học")</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-500">Ngày khai giảng</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900" data-start-date>@(selectedClass != null ? selectedClass.StartDate.ToString("dd/MM/yyyy") : "Chưa cập nhật")</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-500">Sĩ số tối đa</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900" data-max-students>@(selectedClass?.MaxStudents ?? 0) học viên</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-white p-4">
+                    <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                        <div>
+                            <h3 class="text-sm font-semibold text-slate-900">Thông tin lịch học</h3>
+                            <p class="mt-1 text-xs text-slate-500">Hệ thống sẽ kiểm tra trùng lớp, trùng phòng và trùng giáo viên khi lưu.</p>
+                        </div>
+                        <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-600" data-class-status>@(string.IsNullOrWhiteSpace(selectedClass?.Status) ? "Chưa cập nhật trạng thái" : selectedClass!.Status)</span>
+                    </div>
+
+                    <div class="mt-4 grid gap-3 md:grid-cols-4">
+                        <label>
+                            <span class="mb-1.5 block text-xs font-medium text-slate-700">Thứ</span>
+                            <select class="select-shell text-sm" name="DayOfWeek" id="dayOfWeekSelect">
+                                <option value="Monday">Thứ Hai</option>
+                                <option value="Tuesday">Thứ Ba</option>
+                                <option value="Wednesday" selected>Thứ Tư</option>
+                                <option value="Thursday">Thứ Năm</option>
+                                <option value="Friday">Thứ Sáu</option>
+                                <option value="Saturday">Thứ Bảy</option>
+                                <option value="Sunday">Chủ Nhật</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span class="mb-1.5 block text-xs font-medium text-slate-700">Giờ bắt đầu</span>
+                            <input class="input-shell text-sm" type="text" name="StartTime" value="18:00" placeholder="HH:mm" inputmode="numeric" pattern="^([01]\d|2[0-3]):[0-5]\d$" title="Nhập giờ theo định dạng 24 giờ, ví dụ 18:00" />
+                        </label>
+                        <label>
+                            <span class="mb-1.5 block text-xs font-medium text-slate-700">Giờ kết thúc</span>
+                            <input class="input-shell text-sm" type="text" name="EndTime" value="19:30" placeholder="HH:mm" inputmode="numeric" pattern="^([01]\d|2[0-3]):[0-5]\d$" title="Nhập giờ theo định dạng 24 giờ, ví dụ 19:30" />
+                        </label>
+                        <label>
+                            <span class="mb-1.5 block text-xs font-medium text-slate-700">Phòng học</span>
+                            <select class="select-shell text-sm" name="RoomId">
+                                @foreach (var room in Model.Rooms)
+                                {
+                                    <option value="@room.Id">@room.RoomCode</option>
+                                }
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid gap-3 md:grid-cols-3">
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-900">Loại lưu</p>
+                        <p class="mt-1 text-xl font-semibold text-slate-950">1 lịch học</p>
+                        <p class="mt-1 text-[11px] text-slate-500">Mỗi lần gửi biểu mẫu sẽ tạo một bản ghi lịch.</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-900">Ngày đã chọn</p>
+                        <p class="mt-1 text-xl font-semibold text-slate-950" id="selectedDayText">Thứ Tư</p>
+                        <p class="mt-1 text-[11px] text-slate-500">Cập nhật theo ô chọn thứ ở trên.</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-900">Trạng thái</p>
+                        <p class="mt-1 text-xl font-semibold text-emerald-600">Sẵn sàng</p>
+                        <p class="mt-1 text-[11px] text-slate-500">Bấm lưu để gửi dữ liệu sang controller.</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-1">
+                    <a asp-area="Admin" asp-controller="Class" asp-action="Index" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50">Hủy</a>
+                    <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800">Lưu lịch học</button>
+                </div>
+            </form>
+        </article>
+
+        <aside class="space-y-5">
+            <article class="overflow-hidden rounded-xl border border-slate-200/60 bg-white shadow-sm">
+                <div class="border-b border-slate-100 bg-slate-50/50 px-4 py-3">
+                    <h2 class="text-sm font-semibold text-slate-900">Thông tin lớp đã chọn</h2>
+                </div>
+
+                <div class="space-y-3 p-4">
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-900">Lớp học</p>
+                        <p class="mt-1 text-xs leading-5 text-slate-500" data-sidebar-class>@(selectedClass?.ClassName ?? "Chưa chọn lớp")</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-900">Khóa học</p>
+                        <p class="mt-1 text-xs leading-5 text-slate-500" data-sidebar-course>@(selectedClass?.CourseName ?? "Chưa có khóa học")</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5">
+                        <p class="text-xs font-medium text-slate-900">Giáo viên đã phân công</p>
+                        <div class="mt-2 flex flex-wrap gap-1.5" id="assignedTeacherTags">
+                            @if (selectedClass != null && selectedClass.Teachers.Any())
+                            {
+                                @foreach (var teacher in selectedClass.Teachers)
+                                {
+                                    <span class="inline-flex items-center rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">@teacher</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="inline-flex items-center rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500">Chưa phân công giáo viên</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="overflow-hidden rounded-xl border border-slate-200/60 bg-white shadow-sm">
+                <div class="border-b border-slate-100 bg-slate-50/50 px-4 py-3">
+                    <h2 class="text-sm font-semibold text-slate-900">Bước tiếp theo</h2>
+                </div>
+
+                <div class="space-y-2 p-4">
+                    <a href="schedule.html" class="inline-flex w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50">Mở trang lịch trung tâm</a>
+                    <button type="button" class="inline-flex w-full items-center justify-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800" data-toast-message="Đã chuẩn bị dữ liệu xếp lịch">Chuẩn bị dữ liệu xếp lịch</button>
+                </div>
+            </article>
+        </aside>
+    </section>
+</div>
+
+<script>
+    (() => {
+        const classes = @Html.Raw(classDataJson);
+        const classSelect = document.getElementById("classSelect");
+        const teacherDisplay = document.getElementById("teacherDisplay");
+        const assignedTeacherTags = document.getElementById("assignedTeacherTags");
+        const dayOfWeekSelect = document.getElementById("dayOfWeekSelect");
+        const selectedDayText = document.getElementById("selectedDayText");
+
+        if (!classSelect) {
+            return;
+        }
+
+        function formatDate(dateValue) {
+            if (!dateValue) {
+                return "Chưa cập nhật";
+            }
+
+            const date = new Date(dateValue);
+            if (Number.isNaN(date.getTime())) {
+                return dateValue;
+            }
+
+            return date.toLocaleDateString("vi-VN");
+        }
+
+        function renderClassInfo(classItem) {
+            const classNameEl = document.querySelector("[data-class-name]");
+            const courseNameEl = document.querySelector("[data-course-name]");
+            const startDateEl = document.querySelector("[data-start-date]");
+            const maxStudentsEl = document.querySelector("[data-max-students]");
+            const sidebarClassEl = document.querySelector("[data-sidebar-class]");
+            const sidebarCourseEl = document.querySelector("[data-sidebar-course]");
+            const classStatusEl = document.querySelector("[data-class-status]");
+
+            if (!classItem) {
+                return;
+            }
+
+            if (classNameEl) classNameEl.textContent = classItem.className;
+            if (courseNameEl) courseNameEl.textContent = classItem.courseName || "Chưa có khóa học";
+            if (startDateEl) startDateEl.textContent = formatDate(classItem.startDate);
+            if (maxStudentsEl) maxStudentsEl.textContent = classItem.maxStudents + " học viên";
+            if (sidebarClassEl) sidebarClassEl.textContent = classItem.className;
+            if (sidebarCourseEl) sidebarCourseEl.textContent = classItem.courseName || "Chưa có khóa học";
+            if (classStatusEl) classStatusEl.textContent = classItem.status || "Chưa cập nhật trạng thái";
+
+            if (teacherDisplay) {
+                teacherDisplay.innerHTML = "";
+                if (classItem.teachers && classItem.teachers.length) {
+                    teacherDisplay.textContent = classItem.teachers.join(", ");
+                } else {
+                    const emptyText = document.createElement("span");
+                    emptyText.className = "text-slate-500";
+                    emptyText.textContent = "Chưa phân công giáo viên";
+                    teacherDisplay.appendChild(emptyText);
+                }
+            }
+
+            if (assignedTeacherTags) {
+                assignedTeacherTags.innerHTML = "";
+                if (classItem.teachers && classItem.teachers.length) {
+                    classItem.teachers.forEach((teacher) => {
+                        const tag = document.createElement("span");
+                        tag.className = "inline-flex items-center rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600";
+                        tag.textContent = teacher;
+                        assignedTeacherTags.appendChild(tag);
+                    });
+                } else {
+                    const emptyTag = document.createElement("span");
+                    emptyTag.className = "inline-flex items-center rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500";
+                    emptyTag.textContent = "Chưa phân công giáo viên";
+                    assignedTeacherTags.appendChild(emptyTag);
+                }
+            }
+        }
+
+        classSelect.addEventListener("change", () => {
+            const selectedId = Number(classSelect.value);
+            const classItem = classes.find((item) => item.id === selectedId);
+            renderClassInfo(classItem);
+        });
+
+        if (dayOfWeekSelect && selectedDayText) {
+            dayOfWeekSelect.addEventListener("change", () => {
+                selectedDayText.textContent = dayOfWeekSelect.value || "Chưa chọn ngày";
+            });
+        }
+
+        renderClassInfo(classes.find((item) => item.id === Number(classSelect.value)));
+    })();
+</script>

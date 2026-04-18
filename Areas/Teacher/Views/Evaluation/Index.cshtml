@@ -1,0 +1,128 @@
+@{
+    ViewData["Title"] = "Đánh giá";
+    ViewData["NavId"] = "evaluation";
+}
+
+<div class="mx-auto max-w-7xl space-y-5">
+    <section class="space-y-5">
+        <div class="flex flex-col gap-3 rounded-2xl border border-slate-200/60 bg-white/60 p-4 shadow-sm backdrop-blur-md sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-primary-700">Đánh giá học sinh</p>
+                <h1 class="mt-2 text-xl font-bold tracking-tight text-slate-950">Danh sách lớp phụ trách</h1>
+                <p class="mt-2 max-w-2xl text-xs leading-6 text-slate-600">
+                    Chọn lớp để xem danh sách học sinh, sau đó vào trang đánh giá chi tiết của từng em.
+                </p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600 shadow-sm">
+                5 lớp đang giảng dạy
+            </div>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+            <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-700">Teens</p>
+                        <h2 class="mt-1.5 text-lg font-bold text-slate-950">Communication 401</h2>
+                        <p class="mt-1.5 text-xs text-slate-500">20 học sinh • Phòng A2 • Thứ 2, 4, 6</p>
+                    </div>
+                    <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">Đang học</span>
+                </div>
+
+                <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-xl bg-slate-50 px-2.5 py-2.5">
+                        <p class="text-[11px] text-slate-500">TB lớp</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900">7.8</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 px-2.5 py-2.5">
+                        <p class="text-[11px] text-slate-500">Cần theo dõi</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900">3</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 px-2.5 py-2.5">
+                        <p class="text-[11px] text-slate-500">Bài chờ</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900">8</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex gap-2">
+                    <a href="teacher-evaluation-class.html" class="flex-1 rounded-xl bg-primary-600 px-3 py-2.5 text-center text-xs font-semibold text-white transition hover:bg-primary-700">
+                        Xem lớp
+                    </a>
+                    <a href="teacher-evaluation-class.html" class="rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50">
+                        Đánh giá
+                    </a>
+                </div>
+            </article>
+
+            <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-700">Kids</p>
+                        <h2 class="mt-1.5 text-lg font-bold text-slate-950">Starter A1</h2>
+                        <p class="mt-1.5 text-xs text-slate-500">18 học sinh • Phòng B1 • Thứ 3, 5, 7</p>
+                    </div>
+                    <span class="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">Sắp đánh giá</span>
+                </div>
+
+                <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-xl bg-slate-50 px-2.5 py-2.5">
+                        <p class="text-[11px] text-slate-500">TB lớp</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900">8.1</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 px-2.5 py-2.5">
+                        <p class="text-[11px] text-slate-500">Cần theo dõi</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900">2</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 px-2.5 py-2.5">
+                        <p class="text-[11px] text-slate-500">Bài chờ</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900">5</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex gap-2">
+                    <a href="teacher-evaluation-class.html" class="flex-1 rounded-xl bg-primary-600 px-3 py-2.5 text-center text-xs font-semibold text-white transition hover:bg-primary-700">
+                        Xem lớp
+                    </a>
+                    <a href="teacher-evaluation-class.html" class="rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50">
+                        Đánh giá
+                    </a>
+                </div>
+            </article>
+
+            <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-700">IELTS</p>
+                        <h2 class="mt-1.5 text-lg font-bold text-slate-950">IELTS Foundation</h2>
+                        <p class="mt-1.5 text-xs text-slate-500">16 học sinh • Phòng C3 • Thứ 2, 5</p>
+                    </div>
+                    <span class="rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-700">Ổn định</span>
+                </div>
+
+                <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-xl bg-slate-50 px-2.5 py-2.5">
+                        <p class="text-[11px] text-slate-500">TB lớp</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900">7.5</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 px-2.5 py-2.5">
+                        <p class="text-[11px] text-slate-500">Cần theo dõi</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900">4</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 px-2.5 py-2.5">
+                        <p class="text-[11px] text-slate-500">Bài chờ</p>
+                        <p class="mt-1 text-sm font-semibold text-slate-900">6</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex gap-2">
+                    <a href="teacher-evaluation-class.html" class="flex-1 rounded-xl bg-primary-600 px-3 py-2.5 text-center text-xs font-semibold text-white transition hover:bg-primary-700">
+                        Xem lớp
+                    </a>
+                    <a href="teacher-evaluation-class.html" class="rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50">
+                        Đánh giá
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+</div>

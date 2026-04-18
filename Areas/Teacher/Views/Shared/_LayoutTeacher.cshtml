@@ -1,0 +1,247 @@
+@{
+    var fullName = Context.Session.GetString("TeacherFullName") ?? "";
+    var avatar = Context.Session.GetString("TeacherAvatar") ?? "";
+}
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Cổng giáo viên Atlas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              primary: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                900: "#1e3a8a",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="~/teacher/assets/css/styles.css" />
+    <style>
+      .app-shell { height: 100vh; overflow: hidden; background-color: #f8fafc; }
+      .sidebar-panel { width: 12.75rem; background-color: #ffffff; border-right: 1px solid #e2e8f0; }
+      .content-panel { height: 100vh; overflow-y: auto; }
+      .nav-item.active { background-color: #eff6ff; color: #2563eb; font-weight: 600; }
+      .nav-item.active svg { color: #2563eb; }
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+      .account-dropdown { display: none; transform: translateY(-10px); opacity: 0; transition: all 0.2s ease-in-out; }
+      .account-menu:hover .account-dropdown,
+      .account-dropdown:hover { display: block; transform: translateY(0); opacity: 1; }
+    </style>
+  </head>
+  <body data-page="@ViewData["NavId"]" class="font-sans text-slate-900 selection:bg-primary-500 selection:text-white">
+    <div class="app-shell flex">
+      <div id="sidebarOverlay" class="sidebar-overlay hidden fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-sm lg:hidden"></div>
+
+      <aside class="sidebar-panel z-40 fixed inset-y-0 left-0 flex shrink-0 -translate-x-full flex-col shadow-xl transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 lg:shadow-none">
+        <div class="flex items-center gap-2 border-b border-slate-100 px-3 py-3">
+          <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary-500 to-indigo-600 shadow-sm shadow-primary-500/20">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"></path>
+              <path d="M6 10.5V15l6 3 6-3v-4.5"></path>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-[11px] font-bold text-slate-900">Trung tâm Anh ngữ TMN</p>
+            <p class="text-[8px] font-semibold uppercase tracking-[0.18em] text-slate-500">Giáo viên</p>
+          </div>
+        </div>
+
+        <div class="border-b border-slate-100 px-3 py-3">
+          <div class="rounded-lg bg-[linear-gradient(180deg,#f8fbff_0%,#eef4ff_100%)] px-3 py-3">
+            <p class="text-[9px] font-bold uppercase tracking-[0.18em] text-primary-700">Giáo viên</p>
+            <p class="mt-1 text-[13px] font-semibold text-slate-950">@fullName</p>
+          </div>
+        </div>
+
+        <nav class="flex-1 space-y-1 px-2 py-3">
+          <a asp-area="Teacher" asp-controller="Home" asp-action="Index" class="nav-item @(ViewData["NavId"]?.ToString() == "dashboard" ? "active" : "") flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[15px] w-[15px] shrink-0"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg>
+            <span>Tổng quan</span>
+          </a>
+          <a asp-area="Teacher" asp-controller="Schedule" asp-action="Index" class="nav-item @(ViewData["NavId"]?.ToString() == "schedule" ? "active" : "") flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[15px] w-[15px] shrink-0"><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4" /><path d="M3 10h18" /><path d="M8 2v4" /><path d="M17 14h-6" /><path d="M13 18H7" /><path d="M7 14h.01" /><path d="M17 18h.01" /></svg>
+            <span>Lịch dạy</span>
+          </a>
+          <a asp-area="Teacher" asp-controller="Attendance" asp-action="Index" class="nav-item @(ViewData["NavId"]?.ToString() == "attendance" ? "active" : "") flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[15px] w-[15px] shrink-0"><path d="M8 2v4" /><path d="M16 2v4" /><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /><path d="M3 10h18" /><path d="m16 20 2 2 4-4" /></svg>
+            <span>Điểm danh</span>
+          </a>
+          <a asp-area="Teacher" asp-controller="Evaluation" asp-action="Index" class="nav-item @(ViewData["NavId"]?.ToString() == "evaluation" ? "active" : "") flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[15px] w-[15px] shrink-0"><path d="M12 20V10" /><path d="M18 20V4" /><path d="M6 20v-6" /></svg>
+            <span>Đánh giá</span>
+          </a>
+
+          <div class="pb-1 pt-4">
+            <p class="px-3 text-[8px] font-bold uppercase tracking-[0.24em] text-slate-400">Tài khoản</p>
+          </div>
+
+          <a asp-area="Teacher" asp-controller="Profile" asp-action="Index" class="nav-item @(ViewData["NavId"]?.ToString() == "profile" ? "active" : "") flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[15px] w-[15px] shrink-0"><circle cx="12" cy="8" r="4" /><path d="M4 20a8 8 0 0 1 16 0" /></svg>
+            <span>Hồ sơ cá nhân</span>
+          </a>
+        </nav>
+
+        <div class="border-t border-slate-100 p-2">
+          <div class="relative overflow-hidden rounded-lg bg-slate-800 p-2.5 text-white shadow-inner">
+            <div class="absolute -right-2 -top-2 opacity-10">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+            </div>
+            <p class="mb-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-300">Lịch hôm nay</p>
+            <p class="text-[9px] leading-snug text-slate-300">
+              2 buổi dạy đang chờ xử lý <br /> 1 lớp cần điểm danh
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="content-panel relative flex min-w-0 flex-1 flex-col">
+        <header class="sticky top-0 z-20 h-12 border-b border-slate-200/60 bg-white/80 shadow-sm backdrop-blur-md">
+          <div class="flex h-full items-center justify-between px-3 lg:px-4">
+            <div class="flex items-center gap-2">
+              <button id="sidebarToggle" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 lg:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">
+                  <path d="M3 12h18" />
+                  <path d="M3 6h18" />
+                  <path d="M3 18h18" />
+                </svg>
+              </button>
+              <span class="hidden text-[12px] font-semibold text-slate-500 sm:block">@ViewData["Title"]</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button class="relative rounded-md p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg>
+                <span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full border border-white bg-red-500"></span>
+              </button>
+
+              <div class="account-menu relative">
+                <button class="flex items-center gap-2 rounded-lg p-1 pr-2 transition-colors hover:bg-slate-100 focus:outline-none">
+                  <img src="@avatar" alt="avatar"class="h-6 w-6 rounded-md object-cover shadow-sm"/>
+                  <div class="hidden text-left md:block">
+                    <p class="text-[12px] font-semibold leading-tight text-slate-900">@fullName</p>
+                    <p class="text-[9px] leading-tight text-slate-500">Giáo viên</p>
+                  </div>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden h-3.5 w-3.5 text-slate-400 md:block"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+
+                <div class="account-dropdown absolute right-0 top-full z-30 mt-1 w-52 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg shadow-slate-200/50">
+                  <a asp-area="Teacher" asp-controller="Profile" asp-action="Index" class="flex items-center gap-2.5 px-4 py-2 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-primary-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
+                    Hồ sơ cá nhân
+                  </a>
+                  <div class="my-1 h-px bg-slate-100"></div>
+                  <a asp-area="Teacher" asp-controller="Login" asp-action="Logout" class="flex items-center gap-2.5 px-4 py-2 text-[13px] font-medium text-red-600 transition-colors hover:bg-red-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg>
+                    Đăng xuất
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="flex-1 overflow-x-hidden p-3 lg:p-4">
+          <div class="animate-in slide-in-from-bottom-2 fade-in duration-300">
+            @RenderBody()
+          </div>
+        </main>
+      </div>
+    </div>
+    <div id="toastStack" class="fixed top-16 right-4 z-[70] flex w-[22rem] max-w-[calc(100vw-2rem)] flex-col gap-2 pointer-events-none"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebarPanel = document.querySelector('.sidebar-panel');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        if (sidebarToggle && sidebarPanel && sidebarOverlay) {
+            function toggleSidebar() {
+                const isOpen = !sidebarPanel.classList.contains('-translate-x-full');
+                if (isOpen) {
+                    sidebarPanel.classList.add('-translate-x-full');
+                    sidebarOverlay.classList.add('hidden');
+                } else {
+                    sidebarPanel.classList.remove('-translate-x-full');
+                    sidebarOverlay.classList.remove('hidden');
+                }
+            }
+
+            sidebarToggle.addEventListener('click', toggleSidebar);
+            sidebarOverlay.addEventListener('click', toggleSidebar);
+        }
+
+        if (typeof window.showToast !== 'function') {
+            window.showToast = function (message, type) {
+                const toastStack = document.getElementById('toastStack');
+                if (!toastStack || !message) return;
+
+                const isError = type === 'error';
+                const toast = document.createElement('div');
+                toast.className = `pointer-events-auto flex items-center gap-3 rounded-xl border-l-4 p-4 shadow-lg transform transition-all duration-300 translate-x-full opacity-0 ${
+                    isError ? 'border-red-500 bg-red-50 text-red-800' : 'border-green-500 bg-green-50 text-green-800'
+                }`;
+
+                const icon = isError
+                    ? `<svg class="h-6 w-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
+                    : `<svg class="h-6 w-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+
+                toast.innerHTML = `
+                    ${icon}
+                    <div class="flex-1 text-sm font-medium">${message}</div>
+                    <button type="button" class="text-slate-400 transition-colors hover:text-slate-600 focus:outline-none" aria-label="Close toast">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                `;
+
+                const removeToast = function () {
+                    toast.classList.add('translate-x-full', 'opacity-0');
+                    window.setTimeout(function () { toast.remove(); }, 300);
+                };
+
+                toast.querySelector('button')?.addEventListener('click', removeToast);
+                toastStack.appendChild(toast);
+
+                window.setTimeout(function () {
+                    toast.classList.remove('translate-x-full', 'opacity-0');
+                }, 10);
+
+                window.setTimeout(removeToast, 5000);
+            };
+        }
+
+        (function () {
+            var message = '@Html.Raw(TempData["ToastMessage"]?.ToString()?.Replace("\\", "\\\\").Replace("'", "\\'"))';
+            var type = '@Html.Raw(TempData["ToastType"]?.ToString() ?? "success")';
+
+            if (message) {
+                window.setTimeout(function () { window.showToast(message, type); }, 300);
+            }
+        })();
+    </script>
+  </body>
+</html>

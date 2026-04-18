@@ -1,0 +1,160 @@
+@using Microsoft.AspNetCore.Http
+@{
+    var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var studentFullName = Context.Session.GetString("StudentFullName") ?? "Học viên";
+    var studentAvatar = Context.Session.GetString("StudentAvatar") ?? "";
+    var studentInitial = string.IsNullOrWhiteSpace(studentFullName) ? "H" : studentFullName.Trim()[0].ToString().ToUpper();
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TMN Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .nav-item {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-[14px]">
+    <div class="min-h-screen lg:flex">
+        <aside class="z-40 w-full border-r border-slate-200 bg-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-64">
+            <div class="flex h-full flex-col p-5">
+                <div class="flex items-center gap-3 border-b border-slate-100 px-1 pb-5">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-[1.1rem] bg-gradient-to-br from-[#4f7cff] to-[#3d5afe] text-white shadow-lg shadow-blue-200/80">
+                        <i class="bi bi-mortarboard-fill text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-[0.98rem] font-extrabold leading-none text-slate-900">Trung tâm Anh ngữ TMN</p>
+                        <p class="mt-1.5 text-[0.66rem] font-bold uppercase tracking-[0.24em] text-slate-500">Học viên</p>
+                    </div>
+                </div>
+
+                <nav class="mt-8 flex-1 space-y-1.5">
+                    <a asp-area="Student" asp-controller="Dashboard" asp-action="Index"
+                       class="nav-item flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-bold @(currentController == "Dashboard" ? "bg-blue-50 text-blue-700 shadow-sm shadow-blue-50" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900")">
+                        <i class="bi bi-grid-1x2-fill"></i> Tổng quan
+                    </a>
+
+                    <a asp-area="Student" asp-controller="Course" asp-action="Index"
+                       class="nav-item flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-bold @(currentController == "Course" ? "bg-blue-50 text-blue-700 shadow-sm shadow-blue-50" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900")">
+                        <i class="bi bi-journal-bookmark"></i> Khóa học
+                    </a>
+
+                    <a asp-area="Student" asp-controller="Schedule" asp-action="Index"
+                       class="nav-item flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-bold @(currentController == "Schedule" ? "bg-blue-50 text-blue-700 shadow-sm shadow-blue-50" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900")">
+                        <i class="bi bi-calendar4-event"></i> Lịch học
+                    </a>
+
+                    <a asp-area="Student" asp-controller="Profile" asp-action="Index"
+                       class="nav-item flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-bold @(currentController == "Profile" ? "bg-blue-50 text-blue-700 shadow-sm shadow-blue-50" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900")">
+                        <i class="bi bi-person-badge"></i> Hồ sơ học viên
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="flex flex-1 flex-col lg:ml-64">
+            <header class="sticky top-0 z-30 flex h-16 items-center justify-end border-b border-slate-200 bg-white px-6">
+                <div class="relative group">
+                    <button class="flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-slate-100">
+                        <div class="hidden text-right sm:block">
+                            <p class="text-[12px] font-black leading-none text-slate-900">@studentFullName</p>
+                            <p class="mt-1 text-[10px] text-slate-500">Học viên</p>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(studentAvatar))
+                        {
+                            <img src="@studentAvatar" alt="@studentFullName" class="h-9 w-9 rounded-xl object-cover shadow-lg shadow-blue-200" />
+                        }
+                        else
+                        {
+                            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-sm font-black text-white shadow-lg shadow-blue-200">@studentInitial</div>
+                        }
+                    </button>
+
+                    <div class="invisible absolute right-0 z-50 mt-1 w-48 origin-top-right rounded-2xl border border-slate-200 bg-white opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                        <div class="p-2">
+                            <a asp-area="Student" asp-controller="Profile" asp-action="Index"
+                               class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
+                                <i class="bi bi-person-circle"></i> Trang cá nhân
+                            </a>
+                            <hr class="my-1 border-slate-100">
+                            <a asp-controller="Account" asp-action="Logout"
+                               class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold text-red-600 transition hover:bg-red-50">
+                                <i class="bi bi-box-arrow-right"></i> Đăng xuất
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <div id="toastStack" class="fixed top-16 right-4 z-[70] flex w-[22rem] max-w-[calc(100vw-2rem)] flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        if (typeof window.showToast !== "function") {
+            window.showToast = function (message, type) {
+                const toastStack = document.getElementById("toastStack");
+                if (!toastStack || !message) return;
+
+                const isError = type === "error";
+                const toast = document.createElement("div");
+                toast.className = `pointer-events-auto flex items-center gap-3 rounded-xl border-l-4 p-4 shadow-lg transform transition-all duration-300 translate-x-full opacity-0 ${
+                    isError ? "border-red-500 bg-red-50 text-red-800" : "border-green-500 bg-green-50 text-green-800"
+                }`;
+
+                const icon = isError
+                    ? `<svg class="h-6 w-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
+                    : `<svg class="h-6 w-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+
+                toast.innerHTML = `
+                    ${icon}
+                    <div class="flex-1 text-sm font-medium">${message}</div>
+                    <button type="button" class="text-slate-400 transition-colors hover:text-slate-600 focus:outline-none" aria-label="Close toast">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                `;
+
+                const removeToast = function () {
+                    toast.classList.add("translate-x-full", "opacity-0");
+                    window.setTimeout(function () { toast.remove(); }, 300);
+                };
+
+                toast.querySelector("button")?.addEventListener("click", removeToast);
+                toastStack.appendChild(toast);
+
+                window.setTimeout(function () {
+                    toast.classList.remove("translate-x-full", "opacity-0");
+                }, 10);
+
+                window.setTimeout(removeToast, 5000);
+            };
+        }
+
+        (function () {
+            const message = '@Html.Raw(TempData["ToastMessage"]?.ToString()?.Replace("\\", "\\\\").Replace("'", "\\'"))';
+            const type = '@Html.Raw(TempData["ToastType"]?.ToString() ?? "success")';
+
+            if (message) {
+                window.setTimeout(function () { window.showToast(message, type); }, 300);
+            }
+        })();
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,179 @@
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Đăng ký khóa học";
+}
+
+<div class="p-4 lg:p-6">
+    <div class="mx-auto max-w-5xl">
+        <header class="mb-6">
+            <h1 class="text-2xl font-black text-slate-900 sm:text-[2rem]">Đăng ký khóa học tại trung tâm</h1>
+            <p class="mt-2 text-sm text-slate-500">Điền thông tin học viên và phụ huynh để trung tâm liên hệ xác nhận lớp phù hợp.</p>
+        </header>
+
+        <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
+            <form class="space-y-5">
+                <section class="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                            <i class="bi bi-journal-bookmark"></i>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-black uppercase tracking-[0.18em] text-blue-600">Chọn khóa học</p>
+                            <h2 class="mt-1 text-base font-black text-slate-900">Thông tin đăng ký</h2>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 grid gap-4 md:grid-cols-2">
+                        <div class="md:col-span-2">
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Khóa học quan tâm</label>
+                            <select class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option selected disabled>Chọn khóa học</option>
+                                <option>IELTS Master 6.5 - 7.0+</option>
+                                <option>TOEIC 2 kỹ năng</option>
+                                <option>English Communication</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Ca học mong muốn</label>
+                            <select class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option selected disabled>Chọn ca học</option>
+                                <option>Tối trong tuần</option>
+                                <option>Sáng cuối tuần</option>
+                                <option>Chiều cuối tuần</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Mục tiêu học</label>
+                            <input type="text" placeholder="Ví dụ: IELTS 6.5, giao tiếp cơ bản"
+                                   class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        </div>
+                    </div>
+                </section>
+
+                <section class="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-black uppercase tracking-[0.18em] text-emerald-600">Thông tin học viên</p>
+                            <h2 class="mt-1 text-base font-black text-slate-900">Học viên đăng ký</h2>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Họ và tên học viên</label>
+                            <input type="text" placeholder="Nhập họ và tên học viên"
+                                   class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Ngày sinh</label>
+                            <input type="date"
+                                   class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Số điện thoại</label>
+                            <input type="tel" placeholder="Nhập số điện thoại học viên"
+                                   class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Email</label>
+                            <input type="email" placeholder="Nhập email học viên"
+                                   class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Địa chỉ</label>
+                            <input type="text" placeholder="Nhập địa chỉ hiện tại"
+                                   class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Ghi chú thêm</label>
+                            <textarea rows="4" placeholder="Ví dụ: cần test đầu vào, chỉ học được buổi tối..."
+                                      class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                            <i class="bi bi-people"></i>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-black uppercase tracking-[0.18em] text-amber-600">Thông tin phụ huynh</p>
+                            <h2 class="mt-1 text-base font-black text-slate-900">Người liên hệ</h2>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Họ và tên phụ huynh</label>
+                            <input type="text" placeholder="Nhập họ và tên phụ huynh"
+                                   class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Mối quan hệ</label>
+                            <select class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option selected disabled>Chọn mối quan hệ</option>
+                                <option>Bố</option>
+                                <option>Mẹ</option>
+                                <option>Người giám hộ</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Số điện thoại phụ huynh</label>
+                            <input type="tel" placeholder="Nhập số điện thoại phụ huynh"
+                                   class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Email phụ huynh</label>
+                            <input type="email" placeholder="Nhập email phụ huynh"
+                                   class="block w-full rounded-xl border-slate-200 bg-slate-50 px-4 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                        </div>
+                    </div>
+                </section>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-black uppercase tracking-[0.14em] text-white transition hover:bg-blue-700">
+                        Gửi đăng ký
+                        <i class="bi bi-arrow-right-circle"></i>
+                    </button>
+                </div>
+            </form>
+
+            <aside class="space-y-4">
+                <div class="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm">
+                    <p class="text-[11px] font-black uppercase tracking-[0.18em] text-blue-600">Quy trình đăng ký</p>
+                    <div class="mt-4 space-y-3 text-sm text-slate-600">
+                        <p>1. Chọn khóa học phù hợp.</p>
+                        <p>2. Điền thông tin học viên và phụ huynh.</p>
+                        <p>3. Trung tâm liên hệ xác nhận và xếp lớp.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-[1.5rem] bg-slate-900 p-4 text-white shadow-sm">
+                    <p class="text-[11px] font-black uppercase tracking-[0.18em] text-blue-100">Hỗ trợ nhanh</p>
+                    <h2 class="mt-2 text-lg font-black">Cần tư vấn trước khi đăng ký?</h2>
+                    <p class="mt-3 text-sm leading-6 text-slate-300">
+                        Đội ngũ TMN sẽ gọi lại để tư vấn lộ trình, lịch học và lớp phù hợp với trình độ hiện tại.
+                    </p>
+                    <a asp-controller="Consultation" asp-action="Index" asp-area="" class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black text-slate-900 transition hover:bg-blue-50">
+                        Liên hệ tư vấn
+                        <i class="bi bi-telephone"></i>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
